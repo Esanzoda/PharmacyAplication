@@ -1,6 +1,6 @@
 using MassTransit;
 using Notification.Api_.Application.Services;
-using PharmacyService.Contract.Events;
+using ProductService.Contract.Events;
 
 namespace Notification.Api_.Consumers;
 
