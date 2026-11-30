@@ -4,7 +4,7 @@ using Microsoft.Extensions.Options;
 using MimeKit;
 using Notification.Api_.Domain;
 using Notification.Api_.Infrastructure.Setting;
-using PharmacyService.Contract.Events;
+using ProductService.Contract.Events;
 
 namespace Notification.Api_.Application.Services;
 
