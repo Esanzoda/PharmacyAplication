@@ -62,7 +62,7 @@ public class CustomerController(
     }
 
     [HttpPost]
-    public async Task<ActionResult> AddToCart(CartItemRequest request)
+    public async Task<ActionResult<CartResponse>> AddToCart(CartItemRequest request)
     {
         var customerId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var response = await customerEndpoint.AddToCart(customerId, request);
@@ -70,7 +70,7 @@ public class CustomerController(
     }
 
     [HttpDelete]
-    public async Task<ActionResult<CartItemResponse>> RemoveItemFromCart(long productId)
+    public async Task<ActionResult<CartResponse>> RemoveItemFromCart(long productId)
     {
         var customerId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var response = await customerEndpoint.RemoveItemFromCart(customerId, productId);

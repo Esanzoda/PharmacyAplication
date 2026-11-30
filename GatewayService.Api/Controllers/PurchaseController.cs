@@ -108,7 +108,7 @@ public class PurchaseController(IPurchaseEndpoint purchaseEndpoint) : Controller
     }
 
     [HttpPost]
-    public async Task<ActionResult<PurchaseItemResponse>> AddItem(long pharmacyId, long purchaseId,
+    public async Task<ActionResult<PurchaseResponse>> AddItem(long pharmacyId, long purchaseId,
         PurchaseItemRequest purchaseItemRequest)
     {
         var response = await purchaseEndpoint.AddItem(pharmacyId, purchaseId, purchaseItemRequest);
@@ -116,7 +116,7 @@ public class PurchaseController(IPurchaseEndpoint purchaseEndpoint) : Controller
     }
 
     [HttpDelete]
-    public async Task<ActionResult<PurchaseItemResponse>> RemoveItem(long purchaseId, long pharmacyId,
+    public async Task<ActionResult<PurchaseResponse>> RemoveItem(long purchaseId, long pharmacyId,
         long purchaseItemId)
     {
         var employeeId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);

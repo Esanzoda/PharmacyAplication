@@ -22,6 +22,6 @@ public interface ISupplier
         [Query] PaginationRequest paginationRequest);
 
     [Get("/api/Supplier/GetById")]
-    Task<SupplierRequest> GetById(
+    Task<SupplierResponse> GetById(
         long id);
 }

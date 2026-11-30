@@ -25,7 +25,7 @@ public interface IDeliver
         DeliverUpdateOrderStatus newOrderStatus);
 
     [Get("/api/Deliver/GetReadyToPickupOrders")]
-    Task<List<DeliverResponse>> GetReadyToPickupOrders(
+    Task<List<OrderResponseForDeliver>> GetReadyToPickupOrders(
         [Query] PaginationRequest paginationRequest);
 
     [Patch("/api/Deliver/AcceptOrder")]

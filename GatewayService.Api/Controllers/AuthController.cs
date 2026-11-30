@@ -27,7 +27,7 @@ public class AuthController(
     }
 
     [HttpPost]
-    public async Task<ActionResult<LoginResponse>> ReGenerateRefreshToken(string refreshToken,
+    public async Task<ActionResult<string>> ReGenerateRefreshToken(string refreshToken,
         CancellationToken cancellationToken)
     {
         var response = await authEndpoint.ReGenerateRefreshToken(refreshToken, cancellationToken);
