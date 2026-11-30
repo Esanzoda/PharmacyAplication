@@ -17,7 +17,7 @@ public interface IAuthEndpoint
         CancellationToken cancellationToken);
 
     [Post("/api/Auth/ReGenerateRefreshToken")]
-    Task<LoginResponse> ReGenerateRefreshToken(
+    Task<string> ReGenerateRefreshToken(
         string refreshToken,
         CancellationToken cancellationToken);
 

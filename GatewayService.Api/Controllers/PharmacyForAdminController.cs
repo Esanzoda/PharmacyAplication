@@ -21,7 +21,7 @@ public class PharmacyForAdminController(IPharmacyForAdmin pharmacyForAdmin) : Co
     }
 
     [HttpGet]
-    public async Task<ActionResult<PharmacyResponse>> GetAll(
+    public async Task<ActionResult<List<PharmacyResponse>>> GetAll(
         [FromQuery] PaginationRequest paginationRequest)
     {
         var response = await pharmacyForAdmin.GetAll(paginationRequest);
@@ -29,7 +29,7 @@ public class PharmacyForAdminController(IPharmacyForAdmin pharmacyForAdmin) : Co
     }
 
     [HttpDelete]
-    public async Task<ActionResult<bool>> Delete(long pharmacyId)
+    public async Task<ActionResult<string>> Delete(long pharmacyId)
     {
         var response = await pharmacyForAdmin.Delete(pharmacyId);
         return Ok(response);

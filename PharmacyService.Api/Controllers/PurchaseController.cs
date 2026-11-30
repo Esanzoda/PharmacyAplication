@@ -72,7 +72,7 @@ public class PurchaseController(IMediator mediator) : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<PurchaseItemResponse>>> GetPurchaseByEmployeeId(long pharmacyId,
+    public async Task<ActionResult<List<PurchaseResponse>>> GetPurchaseByEmployeeId(long pharmacyId,
         int employeeId,
         [FromQuery] PaginationRequest paginationRequest)
     {

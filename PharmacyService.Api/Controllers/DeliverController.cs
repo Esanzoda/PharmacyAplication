@@ -37,7 +37,7 @@ public class DeliverController(
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<DeliverResponse>>> GetReadyToPickupOrders(
+    public async Task<ActionResult<List<OrderResponseForDeliver>>> GetReadyToPickupOrders(
         [FromQuery] PaginationRequest paginationRequest)
     {
         var response =
