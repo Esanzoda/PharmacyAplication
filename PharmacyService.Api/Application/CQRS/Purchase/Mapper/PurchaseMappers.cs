@@ -15,7 +15,6 @@ public static class PurchaseMappers
             PurchasePrice = request.PurchasePrice,
             ExpiryDate = request.ExpiryDate,
             ProductionDate = request.ProductionDate,
-            Country = request.Country
         };
     }
 
@@ -28,7 +27,6 @@ public static class PurchaseMappers
             PurchaseEntityId = purchaseItem.PurchaseEntityId,
             ProductEntityId = purchaseItem.ProductEntityId,
             PurchasePrice = purchaseItem.PurchasePrice,
-            Country = purchaseItem.Country,
             Quantity = purchaseItem.Quantity,
             TotalPrice = purchaseItem.TotalPrice,
         };
