@@ -22,7 +22,7 @@ namespace ProductService.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Category.CategoryEntity", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.CategoryEntity", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -57,7 +57,7 @@ namespace ProductService.Migrations
                     b.ToTable("Categories", (string)null);
                 });
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Expired.ExpiredItemsEntity", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.ExpiredItemsEntity", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -101,7 +101,7 @@ namespace ProductService.Migrations
                     b.ToTable("ExpireDateItems");
                 });
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Expired.ExpiredProductsEntity", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.ExpiredProductsEntity", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -132,16 +132,13 @@ namespace ProductService.Migrations
                     b.ToTable("ExpireDateProducts");
                 });
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Product.ProductBatch", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.ProductBatch", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<int>("Country")
-                        .HasColumnType("integer");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -191,7 +188,7 @@ namespace ProductService.Migrations
                     b.ToTable("ProductBatches", (string)null);
                 });
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Product.ProductEntity", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.ProductEntity", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -207,6 +204,9 @@ namespace ProductService.Migrations
 
                     b.Property<long>("CategoryEntityId")
                         .HasColumnType("bigint");
+
+                    b.Property<int>("Country")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -246,15 +246,15 @@ namespace ProductService.Migrations
                     b.ToTable("Products", (string)null);
                 });
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Expired.ExpiredItemsEntity", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.ExpiredItemsEntity", b =>
                 {
-                    b.HasOne("Pharmacy.Domain.Models.Expired.ExpiredProductsEntity", "ExpiredProductsEntity")
+                    b.HasOne("ProductService.Api.Domain.Entities.ExpiredProductsEntity", "ExpiredProductsEntity")
                         .WithMany("ExpiryDateItemsList")
                         .HasForeignKey("ExpiredProductsEntityId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Pharmacy.Domain.Models.Product.ProductBatch", "ProductBatch")
+                    b.HasOne("ProductService.Api.Domain.Entities.ProductBatch", "ProductBatch")
                         .WithMany()
                         .HasForeignKey("ProductBatchId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -265,18 +265,18 @@ namespace ProductService.Migrations
                     b.Navigation("ProductBatch");
                 });
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Product.ProductBatch", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.ProductBatch", b =>
                 {
-                    b.HasOne("Pharmacy.Domain.Models.Product.ProductEntity", null)
+                    b.HasOne("ProductService.Api.Domain.Entities.ProductEntity", null)
                         .WithMany("ProductBatches")
                         .HasForeignKey("ProductEntityId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Product.ProductEntity", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.ProductEntity", b =>
                 {
-                    b.HasOne("Pharmacy.Domain.Models.Category.CategoryEntity", "CategoryEntity")
+                    b.HasOne("ProductService.Api.Domain.Entities.CategoryEntity", "CategoryEntity")
                         .WithMany("Products")
                         .HasForeignKey("CategoryEntityId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -285,17 +285,17 @@ namespace ProductService.Migrations
                     b.Navigation("CategoryEntity");
                 });
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Category.CategoryEntity", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.CategoryEntity", b =>
                 {
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Expired.ExpiredProductsEntity", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.ExpiredProductsEntity", b =>
                 {
                     b.Navigation("ExpiryDateItemsList");
                 });
 
-            modelBuilder.Entity("Pharmacy.Domain.Models.Product.ProductEntity", b =>
+            modelBuilder.Entity("ProductService.Api.Domain.Entities.ProductEntity", b =>
                 {
                     b.Navigation("ProductBatches");
                 });

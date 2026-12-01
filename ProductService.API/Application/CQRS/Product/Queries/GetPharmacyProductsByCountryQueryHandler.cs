@@ -20,18 +20,10 @@ public class GetPharmacyProductsByCountryQueryHandler(
         GetPharmacyProductsByCountryQuery request,
         CancellationToken cancellationToken)
     {
-        var productBatch = await dbContext.ProductBatches
-            .Where(x => x.Country == request.Country &&
-                        x.PharmacyId == request.PharmacyId)
-            .ToListAsync(cancellationToken);
-
-        var productIds = productBatch
-            .Select(x => x.ProductEntityId)
-            .ToList();
-
         var products = await dbContext.Products
             .AsNoTracking()
-            .Where(x => productIds.Contains(x.Id))
+            .Where(x => x.Country == request.Country && 
+                        x.PharmacyId == request.PharmacyId)
             .OrderBy(x => x.Id)
             .Skip((request.PaginationRequest.PageNumber - 1) * PaginationRequest.PageSize)
             .Take(PaginationRequest.PageSize)

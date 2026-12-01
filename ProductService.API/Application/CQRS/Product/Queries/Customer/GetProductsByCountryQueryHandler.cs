@@ -18,18 +18,9 @@ public class GetProductsByCountryQueryHandler(
         GetProductsByCountryQuery request,
         CancellationToken cancellationToken)
     {
-        var productBatch = await dbContext.ProductBatches
-            .AsNoTracking()
-            .Where(x => x.Country == request.Country)
-            .ToListAsync(cancellationToken);
-
-        var productIds = productBatch
-            .Select(x => x.ProductEntityId)
-            .ToList();
-
         var products = await dbContext.Products
             .AsNoTracking()
-            .Where(x => productIds.Contains(x.Id))
+            .Where(x => x.Country == request.Country)
             .OrderBy(x => x.Id)
             .Skip((request.PaginationRequest.PageNumber - 1) * PaginationRequest.PageSize)
             .Take(PaginationRequest.PageSize)

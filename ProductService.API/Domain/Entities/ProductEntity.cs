@@ -13,5 +13,6 @@ public class ProductEntity : BaseEntity
     public ProductType ProductType { get; set; }
     public long CategoryEntityId { get; set; }
     public CategoryEntity CategoryEntity { get; set; } = null!;
+    public CountryEnum Country { get; set; }
     public List<ProductBatch> ProductBatches { get; set; } = [];
 }
