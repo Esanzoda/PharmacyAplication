@@ -4,7 +4,6 @@ using ProductService.Api.Application;
 using ProductService.Api.Application.CQRS.Product.Mappers;
 using ProductService.Api.Application.Exception;
 using ProductService.Api.Domain.Entities;
-using ProductService.Api.Domain.Enums;
 using ProductService.Contract.Grpc;
 
 namespace ProductService.Api.Services.Grpc
@@ -189,7 +188,6 @@ namespace ProductService.Api.Services.Grpc
                     PharmacyId = branch.PharmacyId,
                     PurchaseItemId = branch.PurchaseItemId,
                     Quantity = branch.Quantity,
-                    Country = (CountryEnum)branch.Country,
                     ProductionDate = productionDate,
                     ExpiryDate = expiryDate,
                     PurchasePrice = (decimal)branch.PurchasePrice,
@@ -388,7 +386,6 @@ namespace ProductService.Api.Services.Grpc
                         PharmacyId = productBatch.PharmacyId,
                         ProductEntityId = productBatch.ProductEntityId,
                         Name = productBatch.Name,
-                        Country = productBatch.Country,
                         Quantity = batchRequest.Quantity,
                         PurchaseItemId = productBatch.PurchaseItemId,
                         ProductionDate = productBatch.ProductionDate,

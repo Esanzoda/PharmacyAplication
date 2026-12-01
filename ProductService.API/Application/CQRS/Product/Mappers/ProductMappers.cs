@@ -16,7 +16,8 @@ public static class ProductMappers
             CategoryEntityId = request.CategoryId,
             Description = request.Description,
             SalePrice = request.SalePrice,
-            Barcode = request.Barcode
+            Barcode = request.Barcode,
+            Country = request.Country
         };
     }
 
@@ -26,6 +27,7 @@ public static class ProductMappers
         product.ProductType = request.ProductType;
         product.CategoryEntityId = request.CategoryId;
         product.Description = request.Description;
+        product.Country = request.Country;
     }
 
     private static ProductBatchResponse ToProductBatchForPharmacyResponse(ProductBatch productBatch)
@@ -34,7 +36,6 @@ public static class ProductMappers
         {
             Id = productBatch.Id,
             Quantity = productBatch.Quantity,
-            Country = productBatch.Country,
             ProductionDate = productBatch.ProductionDate,
             ExpiryDate = productBatch.ExpiryDate,
             PurchasePrice = productBatch.PurchasePrice
@@ -54,6 +55,7 @@ public static class ProductMappers
             SalePrice = product.SalePrice,
             Barcode = product.Barcode,
             ProductType = product.ProductType,
+            Country = product.Country,
             ProductBatchResponses = product.ProductBatches
                 .Select(ToProductBatchForPharmacyResponse)
                 .ToList()
@@ -72,7 +74,6 @@ public static class ProductMappers
         return new ProductBatchForCustomerResponse
         {
             Quantity = productBatch.Quantity,
-            Country = productBatch.Country,
             ProductionDate = productBatch.ProductionDate,
             ExpiryDate = productBatch.ExpiryDate
         };
@@ -91,6 +92,7 @@ public static class ProductMappers
             SalePrice = productEntity.SalePrice,
             ProductType = productEntity.ProductType,
             Barcode = productEntity.Barcode,
+            Country = productEntity.Country,
             ProductBatchForCustomerResponses = productEntity.ProductBatches
                 .Select(ToProductBatchForCustomerResponse)
                 .ToList()

@@ -66,20 +66,12 @@ message ProductBatches{
 message AddProductBatch{
   int64 pharmacyId = 1;
   int64 productId = 2;
-  Country country = 3;
-  int32 quantity = 4;
-  int64 purchaseItemId = 5;
-  DateOnly productionDate = 6;
-  DateOnly expiryDate = 7;
-  double purchasePrice = 8;
-  double totalPrice = 9;
-}
-enum Country{
-  Tajikistan = 0;
-  Russia = 1;
-  China = 2;
-  India = 3;
-  Germany = 4;
+  int32 quantity = 3;
+  int64 purchaseItemId = 4;
+  DateOnly productionDate = 5;
+  DateOnly expiryDate = 6;
+  double purchasePrice = 7;
+  double totalPrice = 8;
 }
 message DateOnly{
   int32 year = 1;
