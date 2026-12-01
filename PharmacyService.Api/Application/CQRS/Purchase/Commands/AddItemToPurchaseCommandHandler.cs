@@ -92,7 +92,6 @@ public class AddItemToPurchaseCommandHandler(
             {
                 PharmacyId = request.PharmacyId,
                 ProductId = product.ProductId,
-                Country = (Country)request.Request.Country,
                 Quantity = request.Request.Quantity,
                 PurchaseItemId = newPurchaseItemId,
                 ProductionDate = new ProductService.Contract.Grpc.DateOnly

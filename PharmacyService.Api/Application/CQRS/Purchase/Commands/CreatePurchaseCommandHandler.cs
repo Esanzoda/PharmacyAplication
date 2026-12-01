@@ -75,7 +75,6 @@ public class CreatePurchaseCommandHandler(
             {
                 PharmacyId = request.PharmacyId,
                 ProductId = product.ProductId,
-                Country = (Country)item.Country,
                 Quantity = item.Quantity,
                 PurchaseItemId = item.Id,
                 ProductionDate = new ProductService.Contract.Grpc.DateOnly

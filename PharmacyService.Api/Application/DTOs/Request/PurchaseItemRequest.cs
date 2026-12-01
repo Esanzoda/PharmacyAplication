@@ -1,5 +1,3 @@
-using PharmacyService.Api.Domain.Enums;
-
 namespace PharmacyService.Api.Application.DTOs.Request;
 
 public record PurchaseItemRequest
@@ -8,6 +6,5 @@ public record PurchaseItemRequest
     public int Quantity { get; init; }
     public decimal PurchasePrice { get; init; }
     public DateOnly ExpiryDate { get; init; }
-    public CountryEnum Country { get; init; }
     public DateOnly ProductionDate { get; init; }
 }
