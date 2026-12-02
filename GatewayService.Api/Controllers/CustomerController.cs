@@ -17,8 +17,7 @@ namespace GatewayService.Api.Controllers;
 public class CustomerController(
     ICustomerEndpoint customerEndpoint,
     ICategory category,
-    IProductForCustomer productForCustomer,
-    IProductForPharmacy productForPharmacy) : ControllerBase
+    IProductForCustomer productForCustomer) : ControllerBase
 {
     [HttpPatch]
     public async Task<ActionResult<CartItemResponse>> UpdateCartItemQuantity(long productId, int quantity)
@@ -115,7 +114,7 @@ public class CustomerController(
         [FromQuery] ProductPaginationRequest paginationRequest)
     {
         var response =
-            await productForPharmacy.GetByCategory(pharmacyId, categoryId, paginationRequest);
+            await productForCustomer.GetPharmacyProductsByCategoryId(pharmacyId, categoryId, paginationRequest);
         return Ok(response);
     }
 }

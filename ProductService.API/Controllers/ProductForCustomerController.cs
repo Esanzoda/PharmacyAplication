@@ -41,6 +41,17 @@ public class ProductForCustomerController(IMediator mediator) : ControllerBase
     }
 
     [HttpGet]
+    public async Task<ActionResult<List<ProductForCustomerResponse>>> GetPharmacyProductsByCategoryId(
+        long pharmacyId,
+        long categoryId,
+        [FromQuery] PaginationRequest paginationRequest)
+    {
+        var response = await mediator.Send(
+            new GetPharmacyProductsByCategoryIdQuery(pharmacyId, categoryId, paginationRequest));
+        return Ok(response);
+    }
+
+    [HttpGet]
     public async Task<ActionResult<List<ProductForCustomerResponse>>> GetBySalePrice(
         decimal price,
         [FromQuery] PaginationRequest paginationRequest)
