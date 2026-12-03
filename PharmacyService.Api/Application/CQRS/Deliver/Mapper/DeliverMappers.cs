@@ -62,7 +62,6 @@ public static class DeliverMappers
             DeliveryFee = order.DeliveryFee,
             TotalAmount = order.TotalAmount,
             CreatedAt = order.CreatedAt,
-            DeliverEntity = order.Deliver!
         };
     }
 

@@ -45,6 +45,15 @@ public class DeliverController(
         return Ok(response);
     }
 
+    [HttpGet]
+    public async Task<ActionResult<List<OrderResponseForDeliver>>> GetAcceptedOrders(long deliverId,
+        [FromQuery] PaginationRequest paginationRequest)
+    {
+        var response = 
+            await mediator.Send(new GetAcceptedOrdersCommand(deliverId, paginationRequest));
+        return Ok(response);
+    }
+
     [HttpPatch]
     public async Task<ActionResult<OrderResponseForDeliver>> AcceptOrder(long deliverId, long orderId)
     {

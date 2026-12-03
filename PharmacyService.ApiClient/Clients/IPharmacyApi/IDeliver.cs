@@ -27,6 +27,11 @@ public interface IDeliver
     [Get("/api/Deliver/GetReadyToPickupOrders")]
     Task<List<OrderResponseForDeliver>> GetReadyToPickupOrders(
         [Query] PaginationRequest paginationRequest);
+    
+    [Get("/api/Deliver/GetAcceptedOrders")]
+    Task<List<OrderResponseForDeliver>> GetAcceptedOrders(
+        long deliverId,
+        [Query] PaginationRequest paginationRequest);
 
     [Patch("/api/Deliver/AcceptOrder")]
     Task<OrderResponseForDeliver> AcceptOrder(
