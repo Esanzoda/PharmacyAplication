@@ -6,6 +6,7 @@ public class OrderEntity : BaseEntity
 {
     public long CustomerEntityId { get; set; }
     public long PharmacyId { get; set; }
+    public long? DeliverId { get; set; }
     public DeliverEntity? Deliver { get; set; }
     public OrderType OrderType { get; set; }
     public OrderStatus OrderStatus { get; set; }
