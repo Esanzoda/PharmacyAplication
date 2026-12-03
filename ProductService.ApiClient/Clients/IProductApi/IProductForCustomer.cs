@@ -21,6 +21,12 @@ public interface IProductForCustomer
         long categoryId,
         [Query] PaginationRequest paginationRequest);
 
+    [Get("/api/ProductForCustomer/GetPharmacyProductsByCategoryId")]
+    Task<List<ProductForCustomerResponse>> GetPharmacyProductsByCategoryId(
+        long pharmacyId,
+        long categoryId,
+        [Query] PaginationRequest paginationRequest);
+
     [Get("/api/ProductForCustomer/GetBySalePrice")]
     Task<List<ProductForCustomerResponse>> GetBySalePrice(
         decimal price,

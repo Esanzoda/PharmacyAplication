@@ -8,9 +8,9 @@ public static class Swagger
     {
         serviceCollection.AddSwaggerGen(option =>
         {
-            option.SwaggerDoc("V1", new OpenApiInfo
+            option.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "GatewayService.Api", Version = "V1"
+                Title = "GatewayService.Api", Version = "v1"
             });
             option.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
             {
@@ -28,6 +28,7 @@ public static class Swagger
                     new List<string>()
                 }
             });
+            option.CustomSchemaIds(type => type.FullName);
         });
     }
 }
