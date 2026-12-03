@@ -1,4 +1,3 @@
-using PharmacyService.Contract.Entities;
 using PharmacyService.Contract.Enums;
 
 namespace PharmacyService.Contract.Response;
@@ -14,5 +13,4 @@ public record OrderResponseForDeliver
     public decimal DeliveryFee { get; init; }
     public decimal TotalAmount { get; init; }
     public DateTime CreatedAt { get; init; }
-    public required DeliverEntity DeliverEntity { get; set; }
 }

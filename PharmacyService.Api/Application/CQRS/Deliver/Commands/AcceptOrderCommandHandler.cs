@@ -7,20 +7,24 @@ using PharmacyService.Api.Domain.Enums;
 
 namespace PharmacyService.Api.Application.CQRS.Deliver.Commands;
 
-public record ShippedOrderCommand(
+public record AcceptOrderCommand(
     long OrderId,
     long DeliverId) : IRequest<OrderResponseForDeliver>;
 
-public class ReserveOrderToDeliverCommandHandler(
-    IApplicationDbContext dbContext) : IRequestHandler<ShippedOrderCommand, OrderResponseForDeliver>
+public class AcceptOrderCommandHandler(
+    IApplicationDbContext dbContext) : IRequestHandler<AcceptOrderCommand, OrderResponseForDeliver>
 {
     public async Task<OrderResponseForDeliver> Handle(
-        ShippedOrderCommand request,
+        AcceptOrderCommand request,
         CancellationToken cancellationToken)
     {
         var deliver = await dbContext.Delivers
             .FindAsync([request.DeliverId],
                 cancellationToken);
+        if (deliver == null)
+        {
+            throw new ResourceNotFoundException("Deliver not found");
+        }
 
         var order = await dbContext.Orders
             .FirstOrDefaultAsync(x => x.Id == request.OrderId &&

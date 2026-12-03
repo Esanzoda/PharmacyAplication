@@ -10,7 +10,7 @@ namespace PharmacyService.Api.Application.CQRS.Deliver.Queries;
 public record GetOrdersByStatusReadyForPickupQuery(
     PaginationRequest PaginationRequest) : IRequest<List<OrderResponseForDeliver>>;
 
-public class GetOrdersNotReserveQueryHandler(
+public class GetOrdersByStatusReadyForPickupQueryHandler(
     IApplicationDbContext dbContext)
     : IRequestHandler<GetOrdersByStatusReadyForPickupQuery, List<OrderResponseForDeliver>>
 {
@@ -19,9 +19,10 @@ public class GetOrdersNotReserveQueryHandler(
         CancellationToken cancellationToken)
     {
         var orders = await dbContext.Orders
-            .Where(x => x.Deliver == null &&
-                        x.OrderType == OrderType.Deliver)
-            .OrderBy(x => x.Id)
+            .Where(x => x.DeliverId == null &&
+                        x.OrderType == OrderType.Deliver
+                        && x.OrderStatus == OrderStatus.ReadyForPickup)
+            .OrderByDescending(x => x.CreatedAt)
             .Skip((request.PaginationRequest.PageNumber - 1) * PaginationRequest.PageSize)
             .Take(PaginationRequest.PageSize)
             .AsNoTracking()

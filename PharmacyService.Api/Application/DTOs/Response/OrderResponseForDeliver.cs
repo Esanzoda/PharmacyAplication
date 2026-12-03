@@ -1,4 +1,3 @@
-using PharmacyService.Api.Domain.Entities;
 using PharmacyService.Api.Domain.Enums;
 
 namespace PharmacyService.Api.Application.DTOs.Response;
@@ -14,5 +13,4 @@ public record OrderResponseForDeliver
     public decimal DeliveryFee { get; init; }
     public decimal TotalAmount { get; init; }
     public DateTime CreatedAt { get; init; }
-    public required DeliverEntity DeliverEntity { get; set; }
 }
