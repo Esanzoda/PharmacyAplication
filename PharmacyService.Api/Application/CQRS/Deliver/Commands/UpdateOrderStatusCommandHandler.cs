@@ -24,31 +24,37 @@ public class UpdateOrderStatusCommandHandler(
         var deliver = await dbContext.Delivers
             .FindAsync([request.DeliverId],
                 cancellationToken);
-        
+
         if (deliver is null)
         {
             throw new ResourceNotFoundException("Deliver not found");
         }
 
-        var order = await dbContext.Orders
-            .Include(x => x.CustomerEntity)
+        var dbQuery = dbContext.Orders;
+        var isNewOrderStatusCanceled = request.NewOrderStatus == DeliverUpdateOrderStatus.Canceled;
+        if (isNewOrderStatusCanceled)
+        {
+            dbQuery.Include(x => x.Deliver);
+        }
+
+        var order = await dbQuery
             .FirstOrDefaultAsync(x => x.Id == request.OrderId &&
-                                      (
-                                          x.OrderStatus == OrderStatus.ReadyForPickup ||
-                                          x.OrderStatus == OrderStatus.Shipped
-                                      ) &&
-                                      x.Deliver != null &&
-                                      x.Deliver.Id == request.DeliverId,
+                                      x.DeliverId == request.DeliverId,
                 cancellationToken);
-        
+
         if (order is null)
         {
             throw new ResourceNotFoundException("Order not found");
         }
 
+        if (isNewOrderStatusCanceled)
+        {
+            order.Deliver = null;
+        }
+
         order.OrderStatus = (OrderStatus)request.NewOrderStatus;
         await dbContext.SaveChangesAsync(cancellationToken);
-        
+
         if (order.OrderStatus == OrderStatus.Completed)
         {
             await publishEndpoint.Publish(new OrderCompletedEvent
@@ -59,7 +65,7 @@ public class UpdateOrderStatusCommandHandler(
                 CompletedAt = order.UpdateAt,
             }, cancellationToken);
         }
-        else
+        else if (order.OrderStatus == OrderStatus.Shipped)
         {
             await publishEndpoint.Publish(new OrderIsShippingEvent()
             {
