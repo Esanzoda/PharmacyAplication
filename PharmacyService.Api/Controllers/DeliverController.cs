@@ -49,7 +49,7 @@ public class DeliverController(
     public async Task<ActionResult<OrderResponseForDeliver>> AcceptOrder(long deliverId, long orderId)
     {
         var response =
-            await mediator.Send(new ShippedOrderCommand(orderId, deliverId));
+            await mediator.Send(new AcceptOrderCommand(orderId, deliverId));
         return Ok(response);
     }
 }
