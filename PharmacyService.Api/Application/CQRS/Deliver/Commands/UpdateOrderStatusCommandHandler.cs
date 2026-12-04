@@ -30,14 +30,7 @@ public class UpdateOrderStatusCommandHandler(
             throw new ResourceNotFoundException("Deliver not found");
         }
 
-        var dbQuery = dbContext.Orders;
-        var isNewOrderStatusCanceled = request.NewOrderStatus == DeliverUpdateOrderStatus.Canceled;
-        if (isNewOrderStatusCanceled)
-        {
-            dbQuery.Include(x => x.Deliver);
-        }
-
-        var order = await dbQuery
+        var order = await dbContext.Orders
             .FirstOrDefaultAsync(x => x.Id == request.OrderId &&
                                       x.DeliverId == request.DeliverId,
                 cancellationToken);
@@ -47,12 +40,16 @@ public class UpdateOrderStatusCommandHandler(
             throw new ResourceNotFoundException("Order not found");
         }
 
-        if (isNewOrderStatusCanceled)
+        if (request.NewOrderStatus == DeliverUpdateOrderStatus.Canceled)
         {
             order.Deliver = null;
+            order.OrderStatus = OrderStatus.ReadyForPickup;
         }
-
-        order.OrderStatus = (OrderStatus)request.NewOrderStatus;
+        else
+        {
+            order.OrderStatus = (OrderStatus)request.NewOrderStatus;
+        }
+        
         await dbContext.SaveChangesAsync(cancellationToken);
 
         if (order.OrderStatus == OrderStatus.Completed)
