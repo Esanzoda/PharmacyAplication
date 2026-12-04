@@ -4,16 +4,14 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <Version>1.0.2</Version>
+        <Version>1.0.3</Version>
     </PropertyGroup>
 
     <ItemGroup>
+      <PackageReference Include="PharmacyService.Contract" Version="1.0.3" />
       <PackageReference Include="Refit" Version="15.2.0" />
       <PackageReference Include="Refit.HttpClientFactory" Version="15.2.0" />
     </ItemGroup>
-
-    <ItemGroup>
-      <ProjectReference Include="..\PharmacyService.Contract\PharmacyService.Contract.csproj" />
-    </ItemGroup>
+    
 
 </Project>
