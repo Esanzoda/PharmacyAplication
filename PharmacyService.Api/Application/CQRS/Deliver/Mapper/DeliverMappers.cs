@@ -16,7 +16,9 @@ public static class DeliverMappers
             Email = request.Email,
             Address = request.Address,
             Role = Role.Deliver,
-            Shot = 0
+            Shot = 0,
+            VehicleNumber = request.VehicleNumber,
+            VehicleType = request.VehicleType
         };
     }
 
@@ -26,6 +28,8 @@ public static class DeliverMappers
         deliver.PhoneNumber = request.PhoneNumber;
         deliver.Email = request.Email;
         deliver.Address = request.Address;
+        deliver.VehicleNumber = request.VehicleNumber;
+        deliver.VehicleType = request.VehicleType;
     }
 
     public static DeliverResponse ToDeliverResponse(DeliverEntity deliver)
@@ -37,7 +41,9 @@ public static class DeliverMappers
             Address = deliver.Address,
             PhoneNumber = deliver.PhoneNumber,
             Email = deliver.Email,
-            Shot = deliver.Shot
+            Shot = deliver.Shot,
+            VehicleType = deliver.VehicleType,
+            VehicleNumber = deliver.VehicleNumber
         };
     }
 

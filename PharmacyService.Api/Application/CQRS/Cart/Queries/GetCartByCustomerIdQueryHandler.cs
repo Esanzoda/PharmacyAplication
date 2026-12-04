@@ -18,7 +18,6 @@ public class GetCartByCustomerIdQueryHandler(
     {
         var cart = await dbContext.Carts
             .Include(x => x.CartItems)
-            .ThenInclude(x => x.ProductEntity)
             .FirstOrDefaultAsync(x => x.CustomerEntityId == request.CustomerId,
                 cancellationToken);
 
