@@ -77,4 +77,15 @@ public static class DeliverMappers
             .Select(ToReserveOrderForDeliver)
             .ToList();
     }
+
+    public static DeliverResponseForOrder ToDeliverResponseForOrder(DeliverEntity deliverEntity)
+    {
+        return new DeliverResponseForOrder()
+        {
+            Name = deliverEntity.Name,
+            PhoneNumber = deliverEntity.PhoneNumber,
+            VehicleType = deliverEntity.VehicleType,
+            VehicleNumber = deliverEntity.VehicleNumber
+        };
+    }
 }
