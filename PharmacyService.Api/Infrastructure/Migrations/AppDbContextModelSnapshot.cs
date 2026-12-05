@@ -94,114 +94,7 @@ namespace Pharmacy.Migrations
 
                     b.HasIndex("CustomerEntityId");
 
-                    b.HasIndex("ProductEntityId");
-
                     b.ToTable("CartItems", (string)null);
-                });
-
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.CategoryEntity", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<int>("CategoryStatus")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("UpdateAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("CategoryEntity");
-                });
-
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.ExpiredItemsEntity", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<long>("ExpiryDateEntityId")
-                        .HasColumnType("bigint");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<long>("PharmacyId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("ProductBatchId")
-                        .HasColumnType("bigint");
-
-                    b.Property<decimal>("TotalPurchasePrice")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal>("TotalSalePrice")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<DateTime>("UpdateAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ExpiryDateEntityId");
-
-                    b.HasIndex("ProductBatchId");
-
-                    b.ToTable("ExpireDateItems");
-                });
-
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.ExpiredProductsEntity", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<long>("PharmacyId")
-                        .HasColumnType("bigint");
-
-                    b.Property<decimal>("TotalPurchasePrice")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal>("TotalSalePrice")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<DateTime>("UpdateAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ExpireDateProducts");
                 });
 
             modelBuilder.Entity("PharmacyService.Api.Domain.Entities.OrderEntity", b =>
@@ -328,8 +221,6 @@ namespace Pharmacy.Migrations
 
                     b.HasIndex("OrderEntityId");
 
-                    b.HasIndex("ProductEntityId");
-
                     b.ToTable("OrderItems", (string)null);
                 });
 
@@ -385,115 +276,6 @@ namespace Pharmacy.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Pharmacies");
-                });
-
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.ProductBatch", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<int>("Country")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateOnly>("ExpiryDate")
-                        .HasColumnType("date");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<long>("PharmacyId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("ProductEntityId")
-                        .HasColumnType("bigint");
-
-                    b.Property<DateOnly>("ProductionDate")
-                        .HasColumnType("date");
-
-                    b.Property<long>("PurchaseItemId")
-                        .HasColumnType("bigint");
-
-                    b.Property<decimal>("PurchasePrice")
-                        .HasColumnType("numeric");
-
-                    b.Property<int>("Quantity")
-                        .HasColumnType("integer");
-
-                    b.Property<decimal>("TotalPurchasePrice")
-                        .HasColumnType("numeric");
-
-                    b.Property<DateTime>("UpdateAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ProductEntityId");
-
-                    b.ToTable("ProductBatch");
-                });
-
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.ProductEntity", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("Barcode")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<long>("CategoryEntityId")
-                        .HasColumnType("bigint");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<long>("PharmacyId")
-                        .HasColumnType("bigint");
-
-                    b.Property<int>("ProductType")
-                        .HasColumnType("integer");
-
-                    b.Property<decimal>("SalePrice")
-                        .HasColumnType("numeric");
-
-                    b.Property<int>("Stock")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("UpdateAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CategoryEntityId");
-
-                    b.ToTable("ProductEntity");
                 });
 
             modelBuilder.Entity("PharmacyService.Api.Domain.Entities.Purchase", b =>
@@ -713,6 +495,22 @@ namespace Pharmacy.Migrations
                     b.Property<decimal>("Shot")
                         .HasColumnType("numeric");
 
+                    b.Property<string>("VehicleNumber")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("VehicleType")
+                        .HasColumnType("integer");
+
+                    b.ToTable("Users", t =>
+                        {
+                            t.Property("VehicleNumber")
+                                .HasColumnName("DeliverEntity_VehicleNumber");
+
+                            t.Property("VehicleType")
+                                .HasColumnName("DeliverEntity_VehicleType");
+                        });
+
                     b.HasDiscriminator().HasValue("DeliverEntity");
                 });
 
@@ -771,34 +569,7 @@ namespace Pharmacy.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("PharmacyService.Api.Domain.Entities.ProductEntity", "ProductEntity")
-                        .WithMany()
-                        .HasForeignKey("ProductEntityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("CartEntity");
-
-                    b.Navigation("ProductEntity");
-                });
-
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.ExpiredItemsEntity", b =>
-                {
-                    b.HasOne("PharmacyService.Api.Domain.Entities.ExpiredProductsEntity", "ExpiredProductsEntity")
-                        .WithMany("ExpiryDateItemsList")
-                        .HasForeignKey("ExpiryDateEntityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("PharmacyService.Api.Domain.Entities.ProductBatch", "ProductBatch")
-                        .WithMany()
-                        .HasForeignKey("ProductBatchId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("ExpiredProductsEntity");
-
-                    b.Navigation("ProductBatch");
                 });
 
             modelBuilder.Entity("PharmacyService.Api.Domain.Entities.OrderEntity", b =>
@@ -834,32 +605,6 @@ namespace Pharmacy.Migrations
                         .HasForeignKey("OrderEntityId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("PharmacyService.Api.Domain.Entities.ProductEntity", null)
-                        .WithMany()
-                        .HasForeignKey("ProductEntityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.ProductBatch", b =>
-                {
-                    b.HasOne("PharmacyService.Api.Domain.Entities.ProductEntity", null)
-                        .WithMany("ProductBatches")
-                        .HasForeignKey("ProductEntityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.ProductEntity", b =>
-                {
-                    b.HasOne("PharmacyService.Api.Domain.Entities.CategoryEntity", "CategoryEntity")
-                        .WithMany("Products")
-                        .HasForeignKey("CategoryEntityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("CategoryEntity");
                 });
 
             modelBuilder.Entity("PharmacyService.Api.Domain.Entities.Purchase", b =>
@@ -889,16 +634,6 @@ namespace Pharmacy.Migrations
                     b.Navigation("CartItems");
                 });
 
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.CategoryEntity", b =>
-                {
-                    b.Navigation("Products");
-                });
-
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.ExpiredProductsEntity", b =>
-                {
-                    b.Navigation("ExpiryDateItemsList");
-                });
-
             modelBuilder.Entity("PharmacyService.Api.Domain.Entities.OrderEntity", b =>
                 {
                     b.Navigation("OrderItems");
@@ -907,11 +642,6 @@ namespace Pharmacy.Migrations
             modelBuilder.Entity("PharmacyService.Api.Domain.Entities.OrderItemEntity", b =>
                 {
                     b.Navigation("OrderItemBatches");
-                });
-
-            modelBuilder.Entity("PharmacyService.Api.Domain.Entities.ProductEntity", b =>
-                {
-                    b.Navigation("ProductBatches");
                 });
 
             modelBuilder.Entity("PharmacyService.Api.Domain.Entities.Purchase", b =>
