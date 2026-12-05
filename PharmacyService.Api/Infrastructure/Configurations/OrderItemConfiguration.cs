@@ -11,9 +11,5 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItemEntity>
         builder.ToTable("OrderItems");
 
         builder.HasKey(x => x.Id);
-
-        builder.HasOne<ProductEntity>()
-            .WithMany()
-            .HasForeignKey(x => x.ProductEntityId);
     }
 }

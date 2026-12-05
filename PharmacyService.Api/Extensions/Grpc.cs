@@ -6,7 +6,7 @@ public static class Grpc
     {
         services.AddGrpcClient<ProductService.Contract.Grpc.ProductService.ProductServiceClient>(options =>
         {
-            options.Address = new Uri("https://localhost:7064");
+            options.Address = new Uri("https://localhost:7083");
         });
     }
 }
