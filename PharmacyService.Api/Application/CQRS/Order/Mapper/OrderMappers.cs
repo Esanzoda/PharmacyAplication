@@ -35,7 +35,25 @@ public static class OrderMappers
             PharmacyId = order.PharmacyId,
             OrderType = order.OrderType,
             Address = order.Address,
-            Deliver = order.Deliver,
+            OrderStatus = order.OrderStatus,
+            DeliveryFee = order.DeliveryFee,
+            TotalAmount = order.TotalAmount,
+            CreatedAt = order.CreatedAt,
+            PicKupTime = order.PicKupTime,
+            OrderItemResponses = order.OrderItems
+                .Select(ToOrderItemResponse)
+                .ToList()
+        };
+    }
+    public static OrderResponseForCustomer ToOrderResponseForCustomer(OrderEntity order,DeliverResponseForOrder deliver)
+    {
+        return new OrderResponseForCustomer
+        {
+            Id = order.Id,
+            PharmacyId = order.PharmacyId,
+            OrderType = order.OrderType,
+            Address = order.Address,
+            Deliver = deliver,
             OrderStatus = order.OrderStatus,
             DeliveryFee = order.DeliveryFee,
             TotalAmount = order.TotalAmount,
