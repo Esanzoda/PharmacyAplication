@@ -2,6 +2,7 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using PharmacyService.Api.Application.CQRS.Employee.Commands;
 using PharmacyService.Api.Application.CQRS.Employee.Queries;
+using PharmacyService.Api.Application.CQRS.Order.Queries;
 using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.DTOs.Response;
 using PharmacyService.Api.Domain.Enums;
@@ -47,6 +48,37 @@ public class EmployeeController(IMediator mediator) : ControllerBase
     {
         var response =
             await mediator.Send(new UpdateEmployeePasswordCommand(employeeId, pharmacyId, oldPassword, newPassword));
+        return Ok(response);
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<List<OrderResponseForPharmacy>>> GetOrders(
+        long pharmacyId,
+        [FromQuery] PaginationRequest paginationRequest)
+    {
+        var response =
+            await mediator.Send(new GetPharmacyOrdersQuery(pharmacyId, paginationRequest));
+        return Ok(response);
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<OrderResponseForPharmacy>> GetOrderById(
+        long pharmacyId,
+        long orderId)
+    {
+        var response =
+            await mediator.Send(new GetPharmacyOrderByIdQuery(pharmacyId, orderId));
+        return Ok(response);
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<List<OrderResponseForPharmacy>>> GetOrderByStatus(
+        long pharmacyId,
+        OrderStatus orderStatus,
+        [FromQuery] PaginationRequest paginationRequest)
+    {
+        var response =
+            await mediator.Send(new GetPharmacyOrdersByStatusQuery(pharmacyId, orderStatus, paginationRequest));
         return Ok(response);
     }
 }
