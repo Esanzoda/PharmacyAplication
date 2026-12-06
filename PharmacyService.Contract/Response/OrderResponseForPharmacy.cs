@@ -1,4 +1,3 @@
-using PharmacyService.Contract.Entities;
 using PharmacyService.Contract.Enums;
 
 namespace PharmacyService.Contract.Response;
@@ -10,7 +9,7 @@ public record OrderResponseForPharmacy
     public long PharmacyId { get; init; }
     public OrderType OrderType { get; init; }
     public required string Address { get; init; }
-    public DeliverEntity? Deliver { get; init; }
+    public DeliverResponseForOrder? Deliver { get; init; }
     public OrderStatus OrderStatus { get; init; }
     public DateTime? PicKupTime { get; init; }
     public decimal DeliveryFee { get; init; }

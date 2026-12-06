@@ -31,4 +31,20 @@ public interface IEmployeeEndpoint
         long pharmacyId,
         string oldPassword,
         string newPassword);
+
+    [Get("/api/Employee/GetOrders")]
+    Task<List<OrderResponseForPharmacy>> GetOrders(
+        long pharmacyId,
+        [Query] PaginationRequest paginationRequest);
+
+    [Get("/api/Employee/GetOrderById")]
+    Task<OrderResponseForPharmacy> GetOrderById(
+        long pharmacyId,
+        long orderId);
+
+    [Get("/api/Employee/GetOrderByStatus")]
+    Task<List<OrderResponseForPharmacy>> GetOrderByStatus(
+        long pharmacyId,
+        OrderStatus orderStatus,
+        [Query] PaginationRequest paginationRequest);
 }
