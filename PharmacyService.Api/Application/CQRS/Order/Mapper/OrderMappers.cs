@@ -45,7 +45,9 @@ public static class OrderMappers
                 .ToList()
         };
     }
-    public static OrderResponseForCustomer ToOrderResponseForCustomer(OrderEntity order,DeliverResponseForOrder deliver)
+
+    public static OrderResponseForCustomer ToOrderResponseForCustomer(OrderEntity order,
+        DeliverResponseForOrder deliver)
     {
         return new OrderResponseForCustomer
         {
@@ -69,6 +71,55 @@ public static class OrderMappers
     {
         return orders
             .Select(ToOrderResponseForCustomer)
+            .ToList();
+    }
+
+    public static OrderResponseForPharmacy ToOrderResponseForPharmacy(OrderEntity orderEntity,
+        DeliverResponseForOrder deliver)
+    {
+        return new OrderResponseForPharmacy
+        {
+            Id = orderEntity.Id,
+            CustomerId = orderEntity.CustomerEntityId,
+            PharmacyId = orderEntity.PharmacyId,
+            OrderType = orderEntity.OrderType,
+            Address = orderEntity.Address,
+            Deliver = deliver,
+            OrderStatus = orderEntity.OrderStatus,
+            PicKupTime = orderEntity.PicKupTime,
+            DeliveryFee = orderEntity.DeliveryFee,
+            TotalAmount = orderEntity.TotalAmount,
+            CreatedAt = orderEntity.CreatedAt,
+            OrderItemResponses = orderEntity.OrderItems
+                .Select(ToOrderItemResponse)
+                .ToList()
+        };
+    }
+
+    public static OrderResponseForPharmacy ToOrderResponseForPharmacy(OrderEntity orderEntity)
+    {
+        return new OrderResponseForPharmacy
+        {
+            Id = orderEntity.Id,
+            CustomerId = orderEntity.CustomerEntityId,
+            PharmacyId = orderEntity.PharmacyId,
+            OrderType = orderEntity.OrderType,
+            Address = orderEntity.Address,
+            OrderStatus = orderEntity.OrderStatus,
+            PicKupTime = orderEntity.PicKupTime,
+            DeliveryFee = orderEntity.DeliveryFee,
+            TotalAmount = orderEntity.TotalAmount,
+            CreatedAt = orderEntity.CreatedAt,
+            OrderItemResponses = orderEntity.OrderItems
+                .Select(ToOrderItemResponse)
+                .ToList()
+        };
+    }
+
+    public static List<OrderResponseForPharmacy> ToListOrderResponseForPharmacies(List<OrderEntity> orders)
+    {
+        return orders
+            .Select(ToOrderResponseForPharmacy)
             .ToList();
     }
 }
