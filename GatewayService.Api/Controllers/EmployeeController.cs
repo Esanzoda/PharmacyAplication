@@ -50,4 +50,31 @@ public class EmployeeController(IEmployeeEndpoint employeeEndpoint) : Controller
             await employeeEndpoint.UpdatePassword(employeeId, pharmacyId, oldPassword, newPassword);
         return Ok(response);
     }
+
+    [HttpGet]
+    public async Task<ActionResult<List<OrderResponseForPharmacy>>> GetOrders(long pharmacyId,
+        [FromQuery] PaginationRequest paginationRequest)
+    {
+        var response = await employeeEndpoint.GetOrders(pharmacyId, paginationRequest);
+        return Ok(response);
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<OrderResponseForPharmacy>> GetOrderById(long pharmacyId,
+        long orderId)
+    {
+        var response = await employeeEndpoint.GetOrderById(pharmacyId, orderId);
+        return Ok(response);
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<List<OrderResponseForPharmacy>>> GetOrdersByStatus(
+        long pharmacyId,
+        OrderStatus orderStatus,
+        [FromQuery] PaginationRequest paginationRequest)
+    {
+        var response =
+            await employeeEndpoint.GetOrderByStatus(pharmacyId, orderStatus, paginationRequest);
+        return Ok(response);
+    }
 }
