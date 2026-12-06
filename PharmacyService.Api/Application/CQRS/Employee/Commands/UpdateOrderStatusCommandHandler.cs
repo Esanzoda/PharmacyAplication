@@ -20,12 +20,17 @@ public class UpdateOrderStatusCommandHandler(
 {
     public async Task<OrderStatus> Handle(UpdateOrderStatusCommand request, CancellationToken cancellationToken)
     {
+        if (request.NewOrderStatus == OrderStatus.Shipped)
+        {
+            throw new BusinessException("Employee can't Shipped");
+        }
+
         var order = await dbContext.Orders
             .Include(x => x.CustomerEntity)
             .FirstOrDefaultAsync(x => x.Id == request.OrderId &&
                                       x.PharmacyId == request.PharmacyId,
                 cancellationToken);
-        
+
         if (order == null)
         {
             throw new ResourceNotFoundException("Order not found");
@@ -40,14 +45,27 @@ public class UpdateOrderStatusCommandHandler(
             request.OrderId,
             order.OrderStatus,
             request.NewOrderStatus);
-
-        await publishEndpoint.Publish(new OrderCompletedEvent
+        switch (request.NewOrderStatus)
         {
-            Email = order.CustomerEntity.Email,
-            OrderId = order.Id,
-            TotalAmount = order.TotalAmount,
-            CompletedAt = order.UpdateAt,
-        }, cancellationToken);
+            case OrderStatus.Completed:
+                await publishEndpoint.Publish(new OrderCompletedEvent
+                {
+                    Email = order.CustomerEntity.Email,
+                    OrderId = order.Id,
+                    TotalAmount = order.TotalAmount,
+                    CompletedAt = order.UpdateAt,
+                }, cancellationToken);
+                break;
+            case OrderStatus.Cancelled:
+                await publishEndpoint.Publish(new OrderCancelledEvent()
+                {
+                    OrderId = order.Id,
+                    Email = order.CustomerEntity.Email,
+                    CustomerId = order.CustomerEntityId,
+                    UpdateTime = order.UpdateAt
+                }, cancellationToken);
+                break;
+        }
 
         return order.OrderStatus;
     }
