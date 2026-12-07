@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmacyService.ApiClient.Clients.IPharmacyApi;
+using PharmacyService.Contract.Enums;
 using PharmacyService.Contract.Request;
 using PharmacyService.Contract.Response;
 
@@ -7,6 +9,7 @@ namespace GatewayService.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]/[action]")]
+[Authorize(Roles = nameof(Role.Admin))]
 public class SupplierController(ISupplier supplier) : ControllerBase
 {
     [HttpPost]
