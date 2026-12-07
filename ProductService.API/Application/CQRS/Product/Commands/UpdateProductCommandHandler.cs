@@ -30,6 +30,7 @@ public class UpdateProductCommandHandler(IProductDbContext dbContext) :
 
         var productExist = await dbContext.Products
             .AnyAsync(x => x.PharmacyId == request.PharmacyId &&
+                           x.Id != request.Id &&
                            x.Name == request.Request.Name &&
                            x.ProductType == request.Request.ProductType,
                 cancellationToken);

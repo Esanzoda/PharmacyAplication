@@ -21,7 +21,6 @@ public class GetAllPharmacyQueryHandler(
             .OrderBy(x => x.Id)
             .Skip((request.PaginationRequest.PageNumber - 1) * PaginationRequest.PageSize)
             .Take(PaginationRequest.PageSize)
-            .AsNoTracking()
             .ToListAsync(cancellationToken);
 
         return PharmacyMappers.ToListPharmacyResponse(pharmacies);

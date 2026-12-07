@@ -26,9 +26,10 @@ public class UpdateSupplierCommandHandler(
         }
 
         var supplierExists = await dbContext.Suppliers
-            .AnyAsync(x => x.Email == request.UpdateSupplierRequest.Email.ToLower() &&
+            .AnyAsync(x => x.Id != request.Id &&
+                           x.Email == request.UpdateSupplierRequest.Email.ToLower() &&
                            x.PhoneNumber == request.UpdateSupplierRequest.PhoneNumber &&
-                           x.VehicleNumber == request.UpdateSupplierRequest.VehicleNumber,
+                           x.VehicleNumber == request.UpdateSupplierRequest.VehicleNumber.ToUpper(),
                 cancellationToken);
 
         if (supplierExists)
