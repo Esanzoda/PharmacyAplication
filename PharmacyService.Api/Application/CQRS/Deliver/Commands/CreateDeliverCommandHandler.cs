@@ -20,7 +20,7 @@ public class CreateDeliverCommandHandler(
         CancellationToken cancellationToken)
     {
         var deliverExists = await dbContext.Delivers
-            .AnyAsync(x => x.Email == request.Request.Email ||
+            .AnyAsync(x => x.Email == request.Request.Email.ToLower() ||
                            x.PhoneNumber == request.Request.PhoneNumber, cancellationToken);
 
         if (deliverExists)

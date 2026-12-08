@@ -18,7 +18,7 @@ public class GetDeliverByEmailHandler(
     {
         var deliver = await dbContext.Delivers
             .FirstOrDefaultAsync(
-                x => x.Email == request.Email &&
+                x => x.Email == request.Email.ToLower() &&
                      x.IsDeleted == false,
                 cancellationToken);
 

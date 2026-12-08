@@ -23,7 +23,7 @@ public class RegisterHandler(
         CancellationToken cancellationToken)
     {
         var customerExist = await dbContext.Customers
-            .AnyAsync(x => x.Email == request.Request.Email ||
+            .AnyAsync(x => x.Email == request.Request.Email.ToLower() ||
                            x.PhoneNumber == request.Request.PhoneNumber,
                 cancellationToken);
         

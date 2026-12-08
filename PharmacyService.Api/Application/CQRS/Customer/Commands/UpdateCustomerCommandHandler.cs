@@ -32,7 +32,7 @@ public class UpdateCustomerCommandHandler(
         var customerExist = await dbContext.Customers
             .AnyAsync(
                 x => x.Id != request.Id &&
-                     (x.Email == request.Request.Email ||
+                     (x.Email == request.Request.Email.ToLower() ||
                       x.PhoneNumber == request.Request.PhoneNumber),
                 cancellationToken);
 

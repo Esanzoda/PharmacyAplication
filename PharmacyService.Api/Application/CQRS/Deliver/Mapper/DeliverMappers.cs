@@ -13,7 +13,7 @@ public static class DeliverMappers
         {
             Name = request.Name,
             PhoneNumber = request.PhoneNumber,
-            Email = request.Email,
+            Email = request.Email.ToLower(),
             Address = request.Address,
             Role = Role.Deliver,
             Shot = 0,
@@ -26,7 +26,7 @@ public static class DeliverMappers
     {
         deliver.Name = request.Name;
         deliver.PhoneNumber = request.PhoneNumber;
-        deliver.Email = request.Email;
+        deliver.Email = request.Email.ToLower();
         deliver.Address = request.Address;
         deliver.VehicleNumber = request.VehicleNumber;
         deliver.VehicleType = request.VehicleType;

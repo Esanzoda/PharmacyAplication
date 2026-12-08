@@ -30,7 +30,7 @@ public class UpdateDeliverHandler(
         var deliverExist = await dbContext.Delivers
             .AnyAsync(
                 x => x.Id != request.Id &&
-                     (x.Email == request.Request.Email ||
+                     (x.Email == request.Request.Email.ToLower() ||
                       x.PhoneNumber == request.Request.PhoneNumber),
                 cancellationToken);
 
