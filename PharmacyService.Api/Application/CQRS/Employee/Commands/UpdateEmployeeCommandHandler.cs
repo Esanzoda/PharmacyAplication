@@ -35,7 +35,7 @@ public class UpdateEmployeeHandler(
             .AnyAsync(x => x.PharmacyId == request.PharmacyId &&
                            x.Id != request.EmployeeId &&
                            (
-                               x.Email == request.Request.Email ||
+                               x.Email == request.Request.Email.ToLower() ||
                                x.PhoneNumber == request.Request.PhoneNumber
                            ), cancellationToken);
 

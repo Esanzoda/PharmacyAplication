@@ -12,7 +12,7 @@ public static class CustomerMappers
         return new CustomerEntity
         {
             Name = request.Name,
-            Email = request.Email,
+            Email = request.Email.ToLower(),
             PhoneNumber = request.PhoneNumber,
             Address = request.Address,
             Role = Role.Customer
@@ -24,7 +24,7 @@ public static class CustomerMappers
         UpdateCustomerRequest request)
     {
         customer.Name = request.Name;
-        customer.Email = request.Email;
+        customer.Email = request.Email.ToLower();
         customer.PhoneNumber = request.PhoneNumber;
     }
 

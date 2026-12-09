@@ -25,7 +25,7 @@ public class CreateEmployeeCommandHandler(
         var employeeExist = await dbContext.Employees
             .AnyAsync(x => x.PharmacyId == request.PharmacyId &&
                            (
-                               x.Email == request.Request.Email
+                               x.Email == request.Request.Email.ToLower()
                                || x.PhoneNumber == request.Request.PhoneNumber
                            ),
                 cancellationToken);

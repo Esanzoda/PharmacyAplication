@@ -20,7 +20,7 @@ public class ForgotCommandHandler(
     {
         var user = dbContext.Users
             .FirstOrDefault(x => x.Role == request.Role &&
-                                 x.Email == request.Email);
+                                 x.Email == request.Email.ToLower());
         if (user is null)
         {
             throw new ResourceNotFoundException("User not found");

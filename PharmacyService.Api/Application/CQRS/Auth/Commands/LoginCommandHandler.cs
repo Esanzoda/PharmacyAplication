@@ -26,7 +26,7 @@ public class LoginCommandHandler(
     {
         var now = DateTime.UtcNow;
         var user = await dbContext.Users
-            .FirstOrDefaultAsync(x => x.Email == request.Request.Email &&
+            .FirstOrDefaultAsync(x => x.Email == request.Request.Email.ToLower() &&
                                       x.Role == request.Request.Role,
                 cancellationToken);
 

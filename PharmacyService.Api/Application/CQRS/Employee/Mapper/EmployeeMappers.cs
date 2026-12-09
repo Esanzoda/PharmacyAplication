@@ -12,7 +12,7 @@ public static class EmployeeMappers
         return new EmployeeEntity
         {
             Name = request.Name,
-            Email = request.Email,
+            Email = request.Email.ToLower(),
             PhoneNumber = request.PhoneNumber,
             Address = request.Address,
             Salary = request.Salary,
@@ -24,7 +24,7 @@ public static class EmployeeMappers
     public static void ToEmployee(EmployeeEntity employee, UpdateEmployeeRequest request)
     {
         employee.Name = request.Name;
-        employee.Email = request.Email;
+        employee.Email = request.Email.ToLower();
         employee.PhoneNumber = request.PhoneNumber;
         employee.Address = request.Address;
     }

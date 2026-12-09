@@ -28,7 +28,7 @@ public class UpdatePharmacyEmailCommandHandler(
 
         var pharmacyExist = await dbContext.Pharmacies
             .AnyAsync(x => x.Id != request.Id &&
-                           x.Email == request.NewEmail,
+                           x.Email == request.NewEmail.ToLower(),
                 cancellationToken);
 
         if (pharmacyExist)
@@ -36,7 +36,7 @@ public class UpdatePharmacyEmailCommandHandler(
             throw new ResourceIsAlreadyExistException("Pharmacy with this email already exist");
         }
 
-        pharmacy.Email = request.NewEmail;
+        pharmacy.Email = request.NewEmail.ToLower();
         await dbContext.SaveChangesAsync(cancellationToken);
 
         return PharmacyMappers.ToPharmacyResponse(pharmacy);

@@ -20,7 +20,7 @@ public class GetEmployeeByEmailHandler(
         var employee = await dbContext.Employees
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.PharmacyId == request.PharmacyId &&
-                                      x.Email == request.Email,
+                                      x.Email == request.Email.ToLower(),
                 cancellationToken);
 
         return employee == null

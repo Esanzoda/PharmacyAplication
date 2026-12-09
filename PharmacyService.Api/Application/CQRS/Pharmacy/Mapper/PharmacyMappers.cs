@@ -15,7 +15,7 @@ public static class PharmacyMappers
             Name = request.Name,
             Address = request.Address,
             PhoneNumber = request.PhoneNumber,
-            Email = request.Email,
+            Email = request.Email.ToLower(),
             OpeningTime = request.OpeningTime,
             ClosingTime = request.ClosingTime
         };

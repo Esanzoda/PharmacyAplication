@@ -34,7 +34,7 @@ public class ResetPasswordCommandHandler(
         }
 
         var user = await dbContext.Users
-            .FirstOrDefaultAsync(x => x.Email == request.Email &&
+            .FirstOrDefaultAsync(x => x.Email == request.Email.ToLower() &&
                                       x.Role == request.Role,
                 cancellationToken);
 
