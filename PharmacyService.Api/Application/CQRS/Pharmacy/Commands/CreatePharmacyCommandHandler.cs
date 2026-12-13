@@ -4,10 +4,7 @@ using PharmacyService.Api.Application.CQRS.Pharmacy.Mapper;
 using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.DTOs.Response;
 using PharmacyService.Api.Application.Exception;
-using PharmacyService.Api.Domain.Entities;
 using PharmacyService.Api.Services.GoogleMaps;
-using PharmacyService.Api.Services.Password;
-using Role = PharmacyService.Api.Domain.Enums.Role;
 
 namespace PharmacyService.Api.Application.CQRS.Pharmacy.Commands;
 
@@ -16,8 +13,7 @@ public record CreatePharmacyCommand(
 
 public class CreatePharmacyCommandHandler(
     IApplicationDbContext dbContext,
-    IGeocodingService geocodingService,
-    IPasswordService passwordService) : IRequestHandler<CreatePharmacyCommand, PharmacyResponse>
+    IGeocodingService geocodingService) : IRequestHandler<CreatePharmacyCommand, PharmacyResponse>
 {
     public async Task<PharmacyResponse> Handle(
         CreatePharmacyCommand request,
@@ -47,23 +43,9 @@ public class CreatePharmacyCommandHandler(
 
         newPharmacy.Latitude = geoCoding.Lat;
         newPharmacy.Longitude = geoCoding.Lng;
-        var password = "string1234";
 
         await dbContext.Pharmacies
             .AddAsync(newPharmacy, cancellationToken);
-        await dbContext.SaveChangesAsync(cancellationToken);
-        var bossPharmacy = new BossPharmacy()
-        {
-            Name = "BossPharmacy",
-            Address = newPharmacy.Address,
-            Email = newPharmacy.Email,
-            Role = Role.BossPharmacy,
-            PasswordHash = await passwordService.PasswordHash(password),
-            PharmacyId = newPharmacy.Id,
-            PhoneNumber = newPharmacy.PhoneNumber
-        };
-        await dbContext.BossPharmacies
-            .AddAsync(bossPharmacy, cancellationToken);
         await dbContext.SaveChangesAsync(cancellationToken);
 
         return PharmacyMappers.ToPharmacyResponse(newPharmacy);
