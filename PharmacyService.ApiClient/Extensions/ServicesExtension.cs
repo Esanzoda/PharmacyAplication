@@ -70,5 +70,9 @@ public static class ServicesExtension
             .AddRefitClient<ISupplier>()
             .ConfigureHttpClient(c =>
                 c.BaseAddress = new Uri(baseUrl));
+        services
+            .AddRefitClient<IBossPharmacy>()
+            .ConfigureHttpClient(c =>
+                c.BaseAddress = new Uri(baseUrl));
     }
 }

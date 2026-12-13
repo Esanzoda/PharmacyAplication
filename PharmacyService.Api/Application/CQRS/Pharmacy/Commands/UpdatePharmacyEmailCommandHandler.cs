@@ -37,6 +37,7 @@ public class UpdatePharmacyEmailCommandHandler(
         }
 
         pharmacy.Email = request.NewEmail.ToLower();
+
         await dbContext.SaveChangesAsync(cancellationToken);
 
         return PharmacyMappers.ToPharmacyResponse(pharmacy);
