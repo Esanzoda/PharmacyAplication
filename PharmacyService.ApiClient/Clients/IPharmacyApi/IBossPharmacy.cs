@@ -14,6 +14,10 @@ public interface IBossPharmacy
     Task<BossPharmacyResponse> Update(long id,
         [Query] UpdateBossPharmacyRequest bossPharmacyRequest);
 
+    [Patch("/api/Boss/UpdatePassword")]
+    Task<string> UpdatePassword(long id,
+        [Query] UpdatePasswordRequest updatePasswordRequest);
+
     [Delete("/api/Boss/Delete")]
     Task<string> Delete(long id);
 

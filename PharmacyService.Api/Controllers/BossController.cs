@@ -26,6 +26,14 @@ public class BossController(IMediator mediator) : ControllerBase
         return Ok(response);
     }
 
+    [HttpPatch]
+    public async Task<ActionResult<string>> UpdatePassword(long id,
+        [FromQuery] UpdatePasswordRequest updatePasswordRequest)
+    {
+        var response = await mediator.Send(new UpdateBossPharmacyPasswordCommand(id, updatePasswordRequest));
+        return Ok(response);
+    }
+
     [HttpDelete]
     public async Task<ActionResult<string>> Delete(long id)
     {
