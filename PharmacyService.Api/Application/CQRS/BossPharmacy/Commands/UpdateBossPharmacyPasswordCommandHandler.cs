@@ -33,7 +33,7 @@ public class UpdateBossPharmacyPasswordCommandHandler(
 
         await dbContext.SaveChangesAsync(cancellationToken);
 
-        var response = $"Your password update successfully{request.UpdatePasswordRequest.NewPassword}";
+        var response = $"Your password update successfully {request.UpdatePasswordRequest.NewPassword}";
 
         return response;
     }
