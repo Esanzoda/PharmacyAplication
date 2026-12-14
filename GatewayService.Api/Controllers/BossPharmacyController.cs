@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmacyService.ApiClient.Clients.IPharmacyApi;
+using PharmacyService.Contract.Enums;
 using PharmacyService.Contract.Request;
 using PharmacyService.Contract.Response;
 
@@ -9,6 +11,7 @@ namespace GatewayService.Api.Controllers;
 [Route("api/[controller]/[action]")]
 public class BossPharmacyController(IBossPharmacy bossPharmacy) : ControllerBase
 {
+    [Authorize(Roles = nameof(Role.Admin))]
     [HttpPost]
     public async Task<ActionResult<BossPharmacyResponse>> Add(BossPharmacyRequest bossPharmacyRequest)
     {
@@ -16,6 +19,7 @@ public class BossPharmacyController(IBossPharmacy bossPharmacy) : ControllerBase
         return Ok(response);
     }
 
+    [Authorize(Roles = nameof(Role.BossPharmacy))]
     [HttpPatch]
     public async Task<ActionResult<BossPharmacyResponse>> Update(long id,
         [FromQuery] UpdateBossPharmacyRequest bossPharmacyRequest)
@@ -24,6 +28,7 @@ public class BossPharmacyController(IBossPharmacy bossPharmacy) : ControllerBase
         return Ok(response);
     }
 
+    [Authorize(Roles = nameof(Role.BossPharmacy))]
     [HttpPatch]
     public async Task<ActionResult<string>> UpdatePassword(long id,
         [FromQuery] UpdatePasswordRequest updatePasswordRequest)
@@ -32,6 +37,8 @@ public class BossPharmacyController(IBossPharmacy bossPharmacy) : ControllerBase
         return Ok(response);
     }
 
+
+    [Authorize(Roles = nameof(Role.Admin))]
     [HttpDelete]
     public async Task<ActionResult<string>> Delete(long id)
     {
@@ -39,6 +46,7 @@ public class BossPharmacyController(IBossPharmacy bossPharmacy) : ControllerBase
         return Ok(response);
     }
 
+    [Authorize(Roles = nameof(Role.Admin))]
     [HttpGet]
     public async Task<ActionResult<BossPharmacyResponse>> GetById(long id)
     {
@@ -46,6 +54,7 @@ public class BossPharmacyController(IBossPharmacy bossPharmacy) : ControllerBase
         return Ok(response);
     }
 
+    [Authorize(Roles = nameof(Role.Admin))]
     [HttpGet]
     public async Task<ActionResult<List<BossPharmacyResponse>>> GetBosses(
         [FromQuery] PaginationRequest paginationRequest)
