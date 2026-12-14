@@ -1,11 +1,11 @@
 using FluentValidation;
 using PharmacyService.Api.Application.DTOs.Request;
 
-namespace PharmacyService.Api.Validators;
+namespace PharmacyService.Api.Application.CQRS.Customer.CustomerValidators;
 
-public class EmployeeRequestValidator : AbstractValidator<EmployeeRequest>
+public class UpdateCustomerRequestValidator : AbstractValidator<UpdateCustomerRequest>
 {
-    public EmployeeRequestValidator()
+    public UpdateCustomerRequestValidator()
     {
         RuleFor(x => x.Name)
             .NotEmpty()
@@ -20,15 +20,5 @@ public class EmployeeRequestValidator : AbstractValidator<EmployeeRequest>
         RuleFor(x => x.PhoneNumber)
             .NotEmpty()
             .WithMessage("Phone number is required");
-
-        RuleFor(x => x.Salary)
-            .GreaterThan(0)
-            .WithMessage("Salary must be greater than 0");
-
-        RuleFor(x => x.Password)
-            .NotEmpty()
-            .WithMessage("Password is required")
-            .MinimumLength(8)
-            .WithMessage("Password must be at least 8 characters");
     }
 }

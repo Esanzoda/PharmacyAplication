@@ -23,10 +23,10 @@ public class SupplierRequestValidator : AbstractValidator<SupplierRequest>
             .NotEmpty()
             .WithMessage("Email is required")
             .EmailAddress()
-            .WithMessage("Supplier email is invalid");
+            .WithMessage("Invalid email format");
 
         RuleFor(x => x.VehicleNumber)
             .NotEmpty()
-            .WithMessage("Supplier vehicleNumber  is required");
+            .WithMessage("VehicleNumber is required");
     }
 }

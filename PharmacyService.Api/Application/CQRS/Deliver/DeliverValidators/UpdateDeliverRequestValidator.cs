@@ -1,11 +1,11 @@
 using FluentValidation;
 using PharmacyService.Api.Application.DTOs.Request;
 
-namespace PharmacyService.Api.Validators;
+namespace PharmacyService.Api.Application.CQRS.Deliver.DeliverValidators;
 
-public class DeliverRequestValidator : AbstractValidator<DeliverRequest>
+public class UpdateDeliverRequestValidator:AbstractValidator<UpdateDeliverRequest>
 {
-    public DeliverRequestValidator()
+    public UpdateDeliverRequestValidator()
     {
         RuleFor(x => x.Name)
             .NotEmpty()
@@ -23,12 +23,6 @@ public class DeliverRequestValidator : AbstractValidator<DeliverRequest>
             .NotEmpty()
             .WithMessage("Email is required")
             .EmailAddress()
-            .WithMessage("Invalid Email is format");
-
-        RuleFor(x => x.Password)
-            .NotEmpty()
-            .WithMessage("Password is required")
-            .MinimumLength(8)
-            .WithMessage("Password must be at least 8 characters");
+            .WithMessage("Invalid email format");
     }
 }

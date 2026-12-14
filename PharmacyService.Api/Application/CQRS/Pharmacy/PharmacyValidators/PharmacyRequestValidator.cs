@@ -13,7 +13,7 @@ public class PharmacyRequestValidator : AbstractValidator<PharmacyRequest>
 
         RuleFor(x => x.Name)
             .NotEmpty()
-            .WithMessage("Address is required");
+            .WithMessage("Name is required");
 
         RuleFor(x => x.PhoneNumber)
             .NotEmpty()
@@ -21,8 +21,8 @@ public class PharmacyRequestValidator : AbstractValidator<PharmacyRequest>
 
         RuleFor(x => x.Email)
             .NotEmpty()
-            .WithMessage("Phone number is required")
+            .WithMessage("Email is required")
             .EmailAddress()
-            .WithMessage("Invalid Email is format");
+            .WithMessage("Invalid email format");
     }
 }
