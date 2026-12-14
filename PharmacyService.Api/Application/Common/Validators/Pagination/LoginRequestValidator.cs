@@ -1,7 +1,7 @@
 using FluentValidation;
 using PharmacyService.Api.Application.DTOs.Request;
 
-namespace PharmacyService.Api.Validators;
+namespace PharmacyService.Api.Application.Common.Validators.Pagination;
 
 public class LoginRequestValidator : AbstractValidator<LoginRequest>
 {
@@ -9,7 +9,7 @@ public class LoginRequestValidator : AbstractValidator<LoginRequest>
     {
         RuleFor(x => x.Email)
             .EmailAddress()
-            .WithMessage("Email is required");
+            .WithMessage("Invalid email format");
 
         RuleFor(x => x.Password)
             .MinimumLength(8)

@@ -1,11 +1,11 @@
 using FluentValidation;
 using PharmacyService.Api.Application.DTOs.Request;
 
-namespace PharmacyService.Api.Validators;
+namespace PharmacyService.Api.Application.CQRS.Customer.CustomerValidators;
 
-public class UpdateEmployeeRequestValidator: AbstractValidator<UpdateEmployeeRequest>
+public class UpdateCustomerRequestValidator : AbstractValidator<UpdateCustomerRequest>
 {
-    public UpdateEmployeeRequestValidator()
+    public UpdateCustomerRequestValidator()
     {
         RuleFor(x => x.Name)
             .NotEmpty()

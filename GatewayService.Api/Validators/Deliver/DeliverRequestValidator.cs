@@ -23,7 +23,7 @@ public class DeliverRequestValidator : AbstractValidator<DeliverRequest>
             .NotEmpty()
             .WithMessage("Email is required")
             .EmailAddress()
-            .WithMessage("Invalid Email is format");
+            .WithMessage("Invalid email format");
 
         RuleFor(x => x.Password)
             .NotEmpty()

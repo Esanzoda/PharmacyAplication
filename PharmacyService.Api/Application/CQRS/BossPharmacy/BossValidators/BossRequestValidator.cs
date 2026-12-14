@@ -9,7 +9,7 @@ public class BossRequestValidator : AbstractValidator<BossPharmacyRequest>
     {
         RuleFor(x => x.PharmacyId)
             .GreaterThan(0)
-            .WithMessage("Id should not be greater then 0");
+            .WithMessage("Id should be greater then 0");
         RuleFor(x => x.Name)
             .NotEmpty()
             .WithMessage("Name should not be empty");

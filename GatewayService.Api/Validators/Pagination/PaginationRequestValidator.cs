@@ -9,6 +9,6 @@ public class PaginationRequestValidator : AbstractValidator<PaginationRequest>
     {
         RuleFor(x => x.PageNumber)
             .GreaterThan(0)
-            .WithMessage("Page number is invalid");
+            .WithMessage("Page number must be greater than 0");
     }
 }

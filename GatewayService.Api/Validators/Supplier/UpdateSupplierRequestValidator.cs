@@ -19,10 +19,10 @@ public class UpdateSupplierRequestValidator : AbstractValidator<UpdateSupplierRe
             .NotEmpty()
             .WithMessage("Email is required")
             .EmailAddress()
-            .WithMessage("Invalid Email is format");
+            .WithMessage("Invalid email format");
 
         RuleFor(x => x.VehicleNumber)
             .NotEmpty()
-            .WithMessage("VehicleNumber  is required");
+            .WithMessage("VehicleNumber is required");
     }
 }

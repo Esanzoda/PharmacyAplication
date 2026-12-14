@@ -1,11 +1,11 @@
 using FluentValidation;
 using PharmacyService.Api.Application.DTOs.Request;
 
-namespace PharmacyService.Api.Validators;
+namespace PharmacyService.Api.Application.CQRS.Supplier.Validators;
 
-public class UpdateDeliverRequestValidator:AbstractValidator<UpdateDeliverRequest>
+public class UpdateSupplierRequestValidator : AbstractValidator<UpdateSupplierRequest>
 {
-    public UpdateDeliverRequestValidator()
+    public UpdateSupplierRequestValidator()
     {
         RuleFor(x => x.Name)
             .NotEmpty()
@@ -15,14 +15,14 @@ public class UpdateDeliverRequestValidator:AbstractValidator<UpdateDeliverReques
             .NotEmpty()
             .WithMessage("Phone number is required");
 
-        RuleFor(x => x.Address)
-            .NotEmpty()
-            .WithMessage("Address is required");
-
         RuleFor(x => x.Email)
             .NotEmpty()
             .WithMessage("Email is required")
             .EmailAddress()
-            .WithMessage("Invalid Email is format");
+            .WithMessage("Invalid email format");
+
+        RuleFor(x => x.VehicleNumber)
+            .NotEmpty()
+            .WithMessage("VehicleNumber  is required");
     }
 }

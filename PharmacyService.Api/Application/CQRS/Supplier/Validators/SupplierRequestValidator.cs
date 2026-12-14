@@ -9,24 +9,24 @@ public class SupplierRequestValidator : AbstractValidator<SupplierRequest>
     {
         RuleFor(x => x.Name)
             .NotEmpty()
-            .WithMessage("Supplier name is required");
+            .WithMessage("Name is required");
 
         RuleFor(x => x.PhoneNumber)
             .NotEmpty()
-            .WithMessage("Supplier phone number is required");
+            .WithMessage("Phone number is required");
 
         RuleFor(x => x.Address)
             .NotEmpty()
-            .WithMessage("Supplier address is required");
+            .WithMessage("Address is required");
 
         RuleFor(x => x.Email)
             .NotEmpty()
-            .WithMessage("Supplier email is required")
+            .WithMessage("Email is required")
             .EmailAddress()
-            .WithMessage("Supplier email is invalid");
+            .WithMessage("Invalid email format");
 
         RuleFor(x => x.VehicleNumber)
             .NotEmpty()
-            .WithMessage("Supplier vehicleNumber  is required");
+            .WithMessage("Vehicle number  is required");
     }
 }

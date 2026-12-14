@@ -9,7 +9,7 @@ public class LoginRequestValidator : AbstractValidator<LoginRequest>
     {
         RuleFor(x => x.Email)
             .EmailAddress()
-            .WithMessage("Email is required");
+            .WithMessage("Invalid email format");
 
         RuleFor(x => x.Password)
             .MinimumLength(8)

@@ -1,7 +1,7 @@
 using FluentValidation;
 using ProductService.Api.Application.DTOs.Request;
 
-namespace ProductService.Api.Validators;
+namespace ProductService.Api.Application.CQRS.Category.Validators;
 
 public class UpdateCategoryRequestValidator : AbstractValidator<UpdateCategoryRequest>
 {
