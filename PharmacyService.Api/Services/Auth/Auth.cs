@@ -37,6 +37,12 @@ public class AuthService(IOptionsMonitor<JwtOption> jwt) : IAuthService
         if (user is EmployeeEntity employee)
         {
             claims.Add(new Claim(ClaimTypes.Role, employee.Position.ToString()));
+            claims.Add(new Claim("PharmacyId", employee.PharmacyId.ToString()));
+        }
+
+        if (user is BossPharmacy bossPharmacy)
+        {
+            claims.Add(new Claim("PharmacyId", bossPharmacy.PharmacyId.ToString()));
         }
 
         var key = new SymmetricSecurityKey(

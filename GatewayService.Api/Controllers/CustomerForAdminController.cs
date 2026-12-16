@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmacyService.ApiClient.Clients.IPharmacyApi;
@@ -13,25 +14,28 @@ namespace GatewayService.Api.Controllers;
 public class CustomerForAdminController(ICustomerForAdmin customerForAdmin) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<List<CustomerResponse>>> GetAll(long pharmacyId,
+    public async Task<ActionResult<List<CustomerResponse>>> GetAll(
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response = await customerForAdmin.GetAll(pharmacyId, paginationRequest);
         return Ok(response);
     }
 
     [HttpGet]
-    public async Task<ActionResult<CustomerResponse>> GetByPhone(long pharmacyId, string phone,
+    public async Task<ActionResult<CustomerResponse>> GetByPhone(string phone,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response = await customerForAdmin.GetByPhone(pharmacyId, phone, paginationRequest);
         return Ok(response);
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<CustomerResponse>>> GetByName(long pharmacyId, string name,
+    public async Task<ActionResult<List<CustomerResponse>>> GetByName(string name,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response = await customerForAdmin.GetByName(pharmacyId, name, paginationRequest);
         return Ok(response);
     }

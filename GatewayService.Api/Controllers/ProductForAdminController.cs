@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmacyService.Contract.Enums;
@@ -16,8 +17,9 @@ public class ProductForAdminController(IProductForPharmacy productForAdminEndpoi
 {
     [HttpPost]
     public async Task<ActionResult<ProductForPharmacyResponse>> Add(
-        [FromBody] ProductRequest request, long pharmacyId)
+        [FromBody] ProductRequest request)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response = await productForAdminEndpoint.Add(pharmacyId, request);
         return Ok(response);
     }
@@ -25,34 +27,35 @@ public class ProductForAdminController(IProductForPharmacy productForAdminEndpoi
     [HttpPut]
     public async Task<ActionResult<ProductForPharmacyResponse>> Update(
         long id,
-        [FromBody] UpdateProductRequest request,
-        long pharmacyId)
+        [FromBody] UpdateProductRequest request)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response = await productForAdminEndpoint.Update(pharmacyId, id, request);
         return Ok(response);
     }
 
     [HttpDelete]
-    public async Task<ActionResult<string>> DeleteById(long id, long pharmacyId)
+    public async Task<ActionResult<string>> DeleteById(long id)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response = await productForAdminEndpoint.DeleteById(id, pharmacyId);
         return Ok(response);
     }
 
     [HttpGet]
     public async Task<ActionResult<ProductForPharmacyResponse>> GetById(
-        long id,
-        long pharmacyId)
+        long id)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response = await productForAdminEndpoint.GetById(id, pharmacyId);
         return Ok(response);
     }
 
     [HttpGet]
     public async Task<ActionResult<List<ProductForPharmacyResponse>>> GetAll(
-        long pharmacyId,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response =
             await productForAdminEndpoint.GetAll(pharmacyId, paginationRequest);
         return Ok(response);
@@ -60,19 +63,19 @@ public class ProductForAdminController(IProductForPharmacy productForAdminEndpoi
 
     [HttpGet]
     public async Task<ActionResult<ProductForPharmacyResponse>> GetByBarcode(
-        long pharmacyId,
         string barcode)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response = await productForAdminEndpoint.GetByBarcode(pharmacyId, barcode);
         return Ok(response);
     }
 
     [HttpGet]
     public async Task<ActionResult<List<ProductForPharmacyResponse>>> GetByName(
-        long pharmacyId,
         string name,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response =
             await productForAdminEndpoint.GetByName(pharmacyId, name, paginationRequest);
         return Ok(response);
@@ -80,10 +83,10 @@ public class ProductForAdminController(IProductForPharmacy productForAdminEndpoi
 
     [HttpGet]
     public async Task<ActionResult<List<ProductForPharmacyResponse>>> GetByCategory(
-        long pharmacyId,
         long categoryId,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response =
             await productForAdminEndpoint.GetByCategory(pharmacyId, categoryId, paginationRequest);
         return Ok(response);
@@ -91,9 +94,9 @@ public class ProductForAdminController(IProductForPharmacy productForAdminEndpoi
 
     [HttpGet]
     public async Task<ActionResult<List<ProductForPharmacyResponse>>> GetOutOfStockAsync(
-        long pharmacyId,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response =
             await productForAdminEndpoint.GetOutOfStock(pharmacyId, paginationRequest);
         return Ok(response);
@@ -101,10 +104,10 @@ public class ProductForAdminController(IProductForPharmacy productForAdminEndpoi
 
     [HttpGet]
     public async Task<ActionResult<List<ProductForPharmacyResponse>>> GetLowOfStockAsync(
-        long pharmacyId,
         int minimumQuantity,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response =
             await productForAdminEndpoint.GetLowOfStock(pharmacyId, minimumQuantity, paginationRequest);
         return Ok(response);
@@ -112,10 +115,10 @@ public class ProductForAdminController(IProductForPharmacy productForAdminEndpoi
 
     [HttpGet]
     public async Task<ActionResult<List<ProductForPharmacyResponse>>> GetByPurchasePriceAsync(
-        long pharmacyId,
         decimal price,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response =
             await productForAdminEndpoint.GetByPurchasePrice(pharmacyId, price, paginationRequest);
         return Ok(response);
@@ -123,10 +126,10 @@ public class ProductForAdminController(IProductForPharmacy productForAdminEndpoi
 
     [HttpGet]
     public async Task<ActionResult<List<ProductForPharmacyResponse>>> GetByOrderPrice(
-        long pharmacyId,
         decimal price,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response =
             await productForAdminEndpoint.GetByOrderPrice(pharmacyId, price, paginationRequest);
         return Ok(response);
@@ -134,20 +137,23 @@ public class ProductForAdminController(IProductForPharmacy productForAdminEndpoi
 
     [HttpGet]
     public async Task<ActionResult<List<ProductForPharmacyResponse>>> GetByCountry(
-        long pharmacyId,
         CountryEnum country,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
+
         var response =
             await productForAdminEndpoint.GetByCountry(pharmacyId, country, paginationRequest);
         return Ok(response);
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<ExpiredResponse>>> GetExpiredProducts(long pharmacyId,
+    public async Task<ActionResult<List<ExpiredResponse>>> GetExpiredProducts(
         [FromQuery] PaginationRequest paginationRequest
     )
     {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
+
         var response = await productForAdminEndpoint.GetExpiredProducts(pharmacyId,
             paginationRequest);
         return Ok(response);
