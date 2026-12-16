@@ -246,9 +246,10 @@ namespace ProductService.Api.Services.Grpc
                 throw new ResourceNotFoundException($"Product Batch not found");
             }
 
+            product.Stock += request.Quantity - productBatch.Quantity;
             productBatch.Quantity = request.Quantity;
             productBatch.TotalPurchasePrice = (decimal)request.TotalPrice;
-            product.Stock += request.Quantity;
+            
             await dbContext.SaveChangesAsync();
             return new UpdateStockResponse
             {
