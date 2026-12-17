@@ -4,6 +4,7 @@ using PharmacyService.Api.Application.CQRS.Purchase.Mapper;
 using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.DTOs.Response;
 using PharmacyService.Api.Application.Exception;
+using PharmacyService.Api.Domain.Entities;
 using ProductService.Contract.Grpc;
 
 namespace PharmacyService.Api.Application.CQRS.Purchase.Commands;
@@ -15,7 +16,8 @@ public record AddItemToPurchaseCommand(
 
 public class AddItemToPurchaseCommandHandler(
     IApplicationDbContext dbContext,
-    ProductService.Contract.Grpc.ProductService.ProductServiceClient productClient) : IRequestHandler<AddItemToPurchaseCommand, PurchaseResponse>
+    ProductService.Contract.Grpc.ProductService.ProductServiceClient productClient)
+    : IRequestHandler<AddItemToPurchaseCommand, PurchaseResponse>
 {
     public async Task<PurchaseResponse> Handle(
         AddItemToPurchaseCommand request,
@@ -45,8 +47,8 @@ public class AddItemToPurchaseCommandHandler(
             throw new ResourceNotFoundException($"Product not found");
         }
 
-        long newPurchaseItemId = 0;
-        decimal newPurchaseItemTotalPrice = 0;
+
+        PurchaseItem? duplicateNewPurchaseItem = null;
         var existItem = purchase.PurchaseItems
             .FirstOrDefault(x => x.ProductEntityId == product.ProductId);
 
@@ -75,11 +77,9 @@ public class AddItemToPurchaseCommandHandler(
             var newPurchaseItem = PurchaseMappers.ToPurchaseItem(request.Request);
             newPurchaseItem.PurchaseEntityId = purchase.Id;
             newPurchaseItem.PharmacyId = request.PharmacyId;
-            newPurchaseItem.ProductEntityId = product.ProductId;
             newPurchaseItem.TotalPrice = request.Request.Quantity * request.Request.PurchasePrice;
             purchase.PurchaseItems.Add(newPurchaseItem);
-            newPurchaseItemId = newPurchaseItem.Id;
-            newPurchaseItemTotalPrice = newPurchaseItem.TotalPrice;
+            duplicateNewPurchaseItem = newPurchaseItem;
         }
 
         purchase.TotalAmount = purchase.PurchaseItems.Sum(item => item.TotalPrice);
@@ -93,7 +93,7 @@ public class AddItemToPurchaseCommandHandler(
                 PharmacyId = request.PharmacyId,
                 ProductId = product.ProductId,
                 Quantity = request.Request.Quantity,
-                PurchaseItemId = newPurchaseItemId,
+                PurchaseItemId = duplicateNewPurchaseItem!.Id,
                 ProductionDate = new ProductService.Contract.Grpc.DateOnly
                 {
                     Year = request.Request.ProductionDate.Year,
@@ -109,7 +109,7 @@ public class AddItemToPurchaseCommandHandler(
                 },
 
                 PurchasePrice = (double)request.Request.PurchasePrice,
-                TotalPrice = (double)newPurchaseItemTotalPrice
+                TotalPrice = (double)duplicateNewPurchaseItem.TotalPrice
             };
             var updateStockResponse = await productClient.AddProductBatchesAsync(
                 new ProductBatches
