@@ -40,7 +40,6 @@ public class UpdatePharmacyAddressCommandHandler(
 
         var geoCoding = await geocodingService.GetCoordinatesAsync(request.NewAddress);
 
-        pharmacy.Address = request.NewAddress;
         pharmacy.Latitude = geoCoding.Lat;
         pharmacy.Longitude = geoCoding.Lng;
         pharmacy.Address = request.NewAddress;

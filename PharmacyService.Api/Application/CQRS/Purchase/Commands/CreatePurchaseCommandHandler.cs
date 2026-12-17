@@ -53,7 +53,6 @@ public class CreatePurchaseCommandHandler(
 
             var purchaseItem = PurchaseMappers.ToPurchaseItem(item);
             purchaseItem.PharmacyId = request.PharmacyId;
-            purchaseItem.ProductEntityId = product.ProductId;
             purchaseItem.PurchaseEntity = purchase;
             purchaseItem.TotalPrice = item.Quantity * item.PurchasePrice;
 

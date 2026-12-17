@@ -55,7 +55,6 @@ public class AddItemToCartCommandHandler(
         {
             var cartItem = CartMappers.ToCartItem(request.ItemRequest);
             cartItem.CustomerEntityId = request.CustomerId;
-            cartItem.ProductEntityId = request.ItemRequest.ProductId;
             cartItem.CartEntity = cart;
             cartItem.SalePrice = (decimal)product.SalePrice;
             cartItem.TotalPrice = cartItem.SalePrice * cartItem.Quantity;
