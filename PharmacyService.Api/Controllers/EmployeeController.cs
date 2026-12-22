@@ -26,10 +26,18 @@ public class EmployeeController(IMediator mediator) : ControllerBase
 
     [HttpPut]
     public async Task<ActionResult<EmployeeResponse>> Update(long employeeId,
-        [FromBody] UpdateEmployeeRequest request,
+        [FromQuery] UpdateEmployeeRequest request,
         long pharmacyId)
     {
         var response = await mediator.Send(new UpdateEmployeeCommand(pharmacyId, employeeId, request));
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<EmployeeResponse>> UpdateEmail(long pharmacyId,
+        [FromQuery] UpdateEmailRequest request)
+    {
+        var response = await mediator.Send(new UpdateEmployeeEmailCommand(pharmacyId, request));
         return Ok(response);
     }
 

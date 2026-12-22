@@ -17,7 +17,13 @@ public interface IEmployeeEndpoint
     [Put("/api/Employee/Update")]
     Task<EmployeeResponse> Update(
         long employeeId,
-        [Body] UpdateEmployeeRequest request,
+        [Query] UpdateEmployeeRequest request,
+        long pharmacyId);
+    
+    [Patch("/api/Employee/UpdateEmail")]
+    Task<EmployeeResponse> UpdateEmail(
+        long employeeId,
+        [Query] UpdateEmailRequest request,
         long pharmacyId);
 
     [Get("/api/Employee/GetInformation")]

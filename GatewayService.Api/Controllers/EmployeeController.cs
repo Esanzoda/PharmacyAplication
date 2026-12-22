@@ -26,13 +26,23 @@ public class EmployeeController(IEmployeeEndpoint employeeEndpoint) : Controller
     }
 
     [HttpPut]
-    public async Task<ActionResult<EmployeeResponse>> Update([FromBody] UpdateEmployeeRequest request)
+    public async Task<ActionResult<EmployeeResponse>> Update([FromQuery] UpdateEmployeeRequest request)
     {
         var employeeId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response = await employeeEndpoint.Update(employeeId, request, pharmacyId);
         return Ok(response);
     }
+
+    [HttpPatch]
+    public async Task<ActionResult<EmployeeResponse>> UpdateEmail([FromQuery] UpdateEmailRequest request)
+    {
+        var employeeId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
+        var response = await employeeEndpoint.UpdateEmail(employeeId, request, pharmacyId);
+        return Ok(response);
+    }
+
 
     [HttpGet]
     public async Task<ActionResult<EmployeeResponse>> GetInformation()
