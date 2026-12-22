@@ -5,6 +5,7 @@ using PharmacyService.Api.Application.CQRS.Employee.Mapper;
 using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.DTOs.Response;
 using PharmacyService.Api.Application.Exception;
+using PharmacyService.Api.Services.GoogleMaps;
 
 namespace PharmacyService.Api.Application.CQRS.Employee.Commands;
 
@@ -15,12 +16,22 @@ public record UpdateEmployeeCommand(
 
 public class UpdateEmployeeHandler(
     IApplicationDbContext dbContext,
-    IDistributedCache cache) : IRequestHandler<UpdateEmployeeCommand, EmployeeResponse>
+    IDistributedCache cache,
+    IGeocodingService geocodingService) : IRequestHandler<UpdateEmployeeCommand, EmployeeResponse>
 {
     public async Task<EmployeeResponse> Handle(
         UpdateEmployeeCommand request,
         CancellationToken cancellationToken)
     {
+        var newName = request.Request.Name;
+        var newPhoneNumber = request.Request.PhoneNumber;
+        var newAddress = request.Request.Address;
+
+        if (newName is null && newAddress is null && newPhoneNumber is null)
+        {
+            throw new BusinessException("Nothing changed");
+        }
+
         var employee = await dbContext.Employees
             .FirstOrDefaultAsync(x => x.PharmacyId == request.PharmacyId &&
                                       x.Id == request.EmployeeId,
@@ -31,26 +42,39 @@ public class UpdateEmployeeHandler(
             throw new ResourceNotFoundException($"Employee with id {request.EmployeeId} not found");
         }
 
-        var employeeExist = await dbContext.Employees
-            .AnyAsync(x => x.PharmacyId == request.PharmacyId &&
-                           x.Id != request.EmployeeId &&
-                           (
-                               x.Email == request.Request.Email.ToLower() ||
-                               x.PhoneNumber == request.Request.PhoneNumber
-                           ), cancellationToken);
-
-        if (employeeExist)
+        if (newName != null)
         {
-            throw new ResourceIsAlreadyExistException(
-                $"Email: {request.Request.Email} or Number{request.Request.PhoneNumber} already exists");
+            employee.Name = newName;
         }
 
-        EmployeeMappers.ToEmployee(employee, request.Request);
+        if (newAddress != null)
+        {
+            await geocodingService.GetCoordinatesAsync(newAddress);
+            employee.Address = newAddress;
+        }
+
+        if (newPhoneNumber != null)
+        {
+            var employeeExist = await dbContext.Employees
+                .AnyAsync(x => x.PharmacyId == request.PharmacyId &&
+                               x.Id != request.EmployeeId &&
+                               x.PhoneNumber == newPhoneNumber
+                    , cancellationToken);
+
+            if (employeeExist)
+            {
+                throw new ResourceIsAlreadyExistException(
+                    $"Number {request.Request.PhoneNumber} already exists");
+            }
+
+            employee.PhoneNumber = newPhoneNumber;
+        }
+
         await dbContext.SaveChangesAsync(cancellationToken);
 
-        var key = $"Employee-{request.PharmacyId}-{employee.Id}";
+        var key = $"Employee-{employee.PharmacyId}-{employee.Id}";
         await cache.RemoveAsync(key, cancellationToken);
-        
+
         return EmployeeMappers.ToEmployeeResponse(employee);
     }
 }
