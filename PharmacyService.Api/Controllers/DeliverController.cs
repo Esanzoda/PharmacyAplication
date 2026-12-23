@@ -30,6 +30,14 @@ public class DeliverController(
     }
 
     [HttpPatch]
+    public async Task<ActionResult<DeliverResponse>> UpdateVehicleType(long deliverId,
+        VehicleType newVehicleType)
+    {
+        var response = await mediator.Send(new UpdateDeliverVehicleTypeCommand(deliverId, newVehicleType));
+        return Ok(response);
+    }
+
+    [HttpPatch]
     public async Task<ActionResult<string>> UpdatePassword(long deliverId, string oldPassword, string newPassword)
     {
         var response = await mediator.Send(new UpdateDeliverPasswordCommand(deliverId, oldPassword, newPassword));

@@ -17,6 +17,10 @@ public interface IDeliver
         long deliverId,
         [Query] UpdateEmailRequest updateEmailRequest);
 
+    [Patch("/api/Deliver/UpdateVehicleType")]
+    Task<DeliverResponse> UpdateVehicleType(long deliverId,
+        VehicleType newVehicleType);
+
     [Patch("/api/Deliver/UpdatePassword")]
     Task<string> UpdatePassword(
         long deliverId,

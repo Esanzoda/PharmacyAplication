@@ -32,6 +32,14 @@ public class DeliverController(
     }
 
     [HttpPatch]
+    public async Task<ActionResult<DeliverResponse>> UpdateVehicleType(VehicleType newVehicleType)
+    {
+        var deliverId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var response = await deliver.UpdateVehicleType(deliverId, newVehicleType);
+        return Ok(response);
+    }
+
+    [HttpPatch]
     public async Task<ActionResult<string>> UpdatePassword(string oldPassword, string newPassword)
     {
         var deliverId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
