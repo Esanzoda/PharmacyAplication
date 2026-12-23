@@ -43,14 +43,6 @@ public class CustomerController(
         return Ok(response);
     }
 
-    [HttpPatch]
-    public async Task<ActionResult<string>> UpdateAddress(string newAddress)
-    {
-        var customerId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-        var response = await customerEndpoint.UpdateAddress(customerId, newAddress);
-        return Ok(response);
-    }
-
     [HttpGet]
     public async Task<ActionResult<List<ProductForCustomerResponse>>> GetCategoryWithProducts(int categoryId,
         [FromQuery] ProductPaginationRequest paginationRequest)

@@ -36,13 +36,6 @@ public class CustomerController(IMediator mediator) : ControllerBase
         return Ok(response);
     }
 
-    [HttpPatch]
-    public async Task<ActionResult<string>> UpdateAddress(long customerId, string newAddress)
-    {
-        var response = await mediator.Send(new UpdateCustomerAddressCommand(customerId, newAddress));
-        return Ok(response);
-    }
-
     [HttpPost]
     public async Task<ActionResult<CartResponse>> AddToCart(long customerId, CartItemRequest request)
     {

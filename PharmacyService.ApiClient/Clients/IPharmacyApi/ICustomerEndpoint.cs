@@ -23,11 +23,6 @@ public interface ICustomerEndpoint
         string oldPassword,
         string newPassword);
 
-    [Patch("/api/Customer/UpdateAddress")]
-    Task<string> UpdateAddress(
-        long customerId,
-        string newAddress);
-
     [Post("/api/Customer/AddToCart")]
     Task<CartResponse> AddToCart(
         long customerId,
