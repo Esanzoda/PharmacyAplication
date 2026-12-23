@@ -10,7 +10,12 @@ public interface IDeliver
     [Put("/api/Deliver/Update")]
     Task<DeliverResponse> Update(
         long deliverId,
-        [Body] UpdateDeliverRequest request);
+        [Query] UpdateDeliverRequest request);
+
+    [Patch("/api/Deliver/UpdateEmail")]
+    Task<DeliverResponse> UpdateEmail(
+        long deliverId,
+        [Query] UpdateEmailRequest updateEmailRequest);
 
     [Patch("/api/Deliver/UpdatePassword")]
     Task<string> UpdatePassword(
@@ -27,7 +32,7 @@ public interface IDeliver
     [Get("/api/Deliver/GetReadyToPickupOrders")]
     Task<List<OrderResponseForDeliver>> GetReadyToPickupOrders(
         [Query] PaginationRequest paginationRequest);
-    
+
     [Get("/api/Deliver/GetAcceptedOrders")]
     Task<List<OrderResponseForDeliver>> GetAcceptedOrders(
         long deliverId,

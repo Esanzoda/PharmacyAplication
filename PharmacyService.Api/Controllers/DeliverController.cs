@@ -14,9 +14,18 @@ public class DeliverController(
     IMediator mediator) : ControllerBase
 {
     [HttpPut]
-    public async Task<ActionResult<DeliverResponse>> Update(long deliverId, [FromBody] UpdateDeliverRequest request)
+    public async Task<ActionResult<DeliverResponse>> Update(long deliverId,
+        [FromQuery] UpdateDeliverRequest request)
     {
         var response = await mediator.Send(new UpdateDeliverCommand(deliverId, request));
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<DeliverResponse>> UpdateEmail(long deliverId,
+        [FromQuery] UpdateEmailRequest emailRequest)
+    {
+        var response = await mediator.Send(new UpdateDeliverEmailCommand(deliverId, emailRequest));
         return Ok(response);
     }
 
@@ -49,7 +58,7 @@ public class DeliverController(
     public async Task<ActionResult<List<OrderResponseForDeliver>>> GetAcceptedOrders(long deliverId,
         [FromQuery] PaginationRequest paginationRequest)
     {
-        var response = 
+        var response =
             await mediator.Send(new GetAcceptedOrdersCommand(deliverId, paginationRequest));
         return Ok(response);
     }

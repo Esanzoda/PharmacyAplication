@@ -22,16 +22,6 @@ public static class DeliverMappers
         };
     }
 
-    public static void ToDeliver(DeliverEntity deliver, UpdateDeliverRequest request)
-    {
-        deliver.Name = request.Name;
-        deliver.PhoneNumber = request.PhoneNumber;
-        deliver.Email = request.Email.ToLower();
-        deliver.Address = request.Address;
-        deliver.VehicleNumber = request.VehicleNumber;
-        deliver.VehicleType = request.VehicleType;
-    }
-
     public static DeliverResponse ToDeliverResponse(DeliverEntity deliver)
     {
         return new DeliverResponse

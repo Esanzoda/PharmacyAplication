@@ -2,8 +2,8 @@ namespace PharmacyService.Contract.Request;
 
 public record UpdateDeliverRequest
 {
-    public required string Name { get; init; }
-    public required string PhoneNumber { get; init; }
-    public required string Email { get; init; }
-    public required string Address { get; init; }
+    public string? Name { get; init; }
+    public string? PhoneNumber { get; init; }
+    public string? Address { get; init; }
+    public string? VehicleNumber { get; set; }
 }
