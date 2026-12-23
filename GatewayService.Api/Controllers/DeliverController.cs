@@ -16,10 +16,26 @@ public class DeliverController(
     IDeliver deliver) : ControllerBase
 {
     [HttpPut]
-    public async Task<ActionResult<DeliverResponse>> Update([FromBody] UpdateDeliverRequest request)
+    public async Task<ActionResult<DeliverResponse>> Update([FromQuery] UpdateDeliverRequest request)
     {
         var deliverId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var response = await deliver.Update(deliverId, request);
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<DeliverResponse>> UpdateEmail([FromQuery] UpdateEmailRequest emailRequest)
+    {
+        var deliverId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var response = await deliver.UpdateEmail(deliverId, emailRequest);
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<DeliverResponse>> UpdateVehicleType(VehicleType newVehicleType)
+    {
+        var deliverId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var response = await deliver.UpdateVehicleType(deliverId, newVehicleType);
         return Ok(response);
     }
 

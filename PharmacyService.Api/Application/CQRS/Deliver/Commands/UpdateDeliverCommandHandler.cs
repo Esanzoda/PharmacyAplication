@@ -4,6 +4,7 @@ using PharmacyService.Api.Application.CQRS.Deliver.Mapper;
 using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.DTOs.Response;
 using PharmacyService.Api.Application.Exception;
+using PharmacyService.Api.Services.GoogleMaps;
 
 namespace PharmacyService.Api.Application.CQRS.Deliver.Commands;
 
@@ -12,7 +13,8 @@ public record UpdateDeliverCommand(
     UpdateDeliverRequest Request) : IRequest<DeliverResponse>;
 
 public class UpdateDeliverHandler(
-    IApplicationDbContext dbContext) : IRequestHandler<UpdateDeliverCommand, DeliverResponse>
+    IApplicationDbContext dbContext,
+    IGeocodingService geocodingService) : IRequestHandler<UpdateDeliverCommand, DeliverResponse>
 {
     public async Task<DeliverResponse> Handle(
         UpdateDeliverCommand request,
@@ -24,22 +26,48 @@ public class UpdateDeliverHandler(
 
         if (deliver is null)
         {
-            throw new ResourceNotFoundException("Deliver not found");
+            throw new ResourceNotFoundException("Not found");
         }
 
-        var deliverExist = await dbContext.Delivers
-            .AnyAsync(
-                x => x.Id != request.Id &&
-                     (x.Email == request.Request.Email.ToLower() ||
-                      x.PhoneNumber == request.Request.PhoneNumber),
-                cancellationToken);
-
-        if (deliverExist)
+        if (request.Request.Name != null)
         {
-            throw new BusinessException("Deliver with this number or email  already exists");
+            deliver.Name = request.Request.Name;
         }
 
-        DeliverMappers.ToDeliver(deliver, request.Request);
+        if (request.Request.PhoneNumber != null)
+        {
+            var exist = await dbContext.Delivers
+                .AnyAsync(x => x.Id != request.Id &&
+                               x.PhoneNumber == request.Request.PhoneNumber,
+                    cancellationToken);
+
+            if (exist)
+            {
+                throw new BusinessException("This phone number already exists");
+            }
+        }
+
+        if (request.Request.Address != null)
+        {
+            await geocodingService.GetCoordinatesAsync(request.Request.Address);
+            deliver.Address = request.Request.Address;
+        }
+
+        if (request.Request.VehicleNumber != null)
+        {
+            var exist = await dbContext.Delivers
+                .AnyAsync(x => x.Id != request.Id &&
+                               x.VehicleNumber == request.Request.VehicleNumber,
+                    cancellationToken);
+
+            if (exist)
+            {
+                throw new BusinessException("This vehicle number already exists");
+            }
+
+            deliver.VehicleNumber = request.Request.VehicleNumber;
+        }
+
         await dbContext.SaveChangesAsync(cancellationToken);
 
         return DeliverMappers.ToDeliverResponse(deliver);
