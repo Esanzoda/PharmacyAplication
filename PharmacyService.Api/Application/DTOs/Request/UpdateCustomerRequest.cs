@@ -2,7 +2,7 @@ namespace PharmacyService.Api.Application.DTOs.Request;
 
 public record UpdateCustomerRequest
 {
-    public required string Name { get; init; }
-    public required string Email { get; init; }
-    public required string PhoneNumber { get; init; }
+    public string? Name { get; init; }
+    public string? PhoneNumber { get; init; }
+    public string? Address { get; init; }
 }

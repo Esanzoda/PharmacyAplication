@@ -22,9 +22,18 @@ public class CustomerController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut]
-    public async Task<ActionResult<CustomerResponse>> Update(long customerId, UpdateCustomerRequest request)
+    public async Task<ActionResult<CustomerResponse>> Update(long customerId,
+        [FromQuery] UpdateCustomerRequest request)
     {
         var response = await mediator.Send(new UpdateCustomerCommand(customerId, request));
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<CustomerResponse>> UpdateEmail(long customerId,
+        [FromQuery] UpdateEmailRequest newEmail)
+    {
+        var response = await mediator.Send(new UpdateCustomerEmailCommand(customerId, newEmail));
         return Ok(response);
     }
 
@@ -33,13 +42,6 @@ public class CustomerController(IMediator mediator) : ControllerBase
         string newPassword)
     {
         var response = await mediator.Send(new UpdateCustomerPasswordCommand(customerId, oldPassword, newPassword));
-        return Ok(response);
-    }
-
-    [HttpPatch]
-    public async Task<ActionResult<string>> UpdateAddress(long customerId, string newAddress)
-    {
-        var response = await mediator.Send(new UpdateCustomerAddressCommand(customerId, newAddress));
         return Ok(response);
     }
 

@@ -19,15 +19,6 @@ public static class CustomerMappers
         };
     }
 
-    public static void ToCustomer(
-        CustomerEntity customer,
-        UpdateCustomerRequest request)
-    {
-        customer.Name = request.Name;
-        customer.Email = request.Email.ToLower();
-        customer.PhoneNumber = request.PhoneNumber;
-    }
-
     public static CustomerResponse ToCustomerResponse(
         CustomerEntity customer)
     {
