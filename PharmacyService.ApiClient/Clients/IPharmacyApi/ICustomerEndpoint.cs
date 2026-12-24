@@ -15,7 +15,12 @@ public interface ICustomerEndpoint
     [Put("/api/Customer/Update")]
     Task<CustomerResponse> Update(
         long customerId,
-        UpdateCustomerRequest request);
+        [Query] UpdateCustomerRequest request);
+
+    [Patch("/api/Customer/UpdateEmail")]
+    Task<CustomerResponse> UpdateEmail(
+        long customerId,
+        [Query] UpdateEmailRequest newEmail);
 
     [Patch("/api/Customer/UpdatePassword")]
     Task<CustomerResponse> UpdatePassword(

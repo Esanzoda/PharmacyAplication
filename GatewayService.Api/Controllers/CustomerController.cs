@@ -28,12 +28,21 @@ public class CustomerController(
     }
 
     [HttpPut]
-    public async Task<ActionResult<CustomerResponse>> Update(UpdateCustomerRequest request)
+    public async Task<ActionResult<CustomerResponse>> Update([FromQuery] UpdateCustomerRequest request)
     {
         var customerId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var response = await customerEndpoint.Update(customerId, request);
         return Ok(response);
     }
+
+    [HttpPatch]
+    public async Task<ActionResult<CustomerResponse>> UpdateEmail([FromQuery] UpdateEmailRequest newEmail)
+    {
+        var customerId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var response = await customerEndpoint.UpdateEmail(customerId, newEmail);
+        return Ok(response);
+    }
+
 
     [HttpPatch]
     public async Task<ActionResult<CustomerResponse>> UpdatePassword(string oldPassword, string newPassword)

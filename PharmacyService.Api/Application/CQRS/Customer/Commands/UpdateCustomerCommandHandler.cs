@@ -5,6 +5,7 @@ using PharmacyService.Api.Application.CQRS.Customer.Mapper;
 using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.DTOs.Response;
 using PharmacyService.Api.Application.Exception;
+using PharmacyService.Api.Services.GoogleMaps;
 
 namespace PharmacyService.Api.Application.CQRS.Customer.Commands;
 
@@ -14,7 +15,8 @@ public record UpdateCustomerCommand(
 
 public class UpdateCustomerCommandHandler(
     IDistributedCache cache,
-    IApplicationDbContext dbContext) : IRequestHandler<UpdateCustomerCommand, CustomerResponse>
+    IApplicationDbContext dbContext,
+    IGeocodingService geocodingService) : IRequestHandler<UpdateCustomerCommand, CustomerResponse>
 {
     public async Task<CustomerResponse> Handle(
         UpdateCustomerCommand request,
@@ -29,21 +31,34 @@ public class UpdateCustomerCommandHandler(
             throw new ResourceNotFoundException($"Customer not found with id {request.Id}");
         }
 
-        var customerExist = await dbContext.Customers
-            .AnyAsync(
-                x => x.Id != request.Id &&
-                     (x.Email == request.Request.Email.ToLower() ||
-                      x.PhoneNumber == request.Request.PhoneNumber),
-                cancellationToken);
-
-        if (customerExist)
+        if (request.Request.Name != null)
         {
-            throw new ResourceIsAlreadyExistException(
-                $"Customer already exists with this phone number{request.Request.PhoneNumber} or with email{request.Request.Email} ");
+            customer.Name = request.Request.Name;
         }
 
+        if (request.Request.PhoneNumber != null)
+        {
+            var phoneNumberExist = await dbContext.Customers
+                .AnyAsync(
+                    x => x.Id != request.Id &&
+                         x.PhoneNumber == request.Request.PhoneNumber,
+                    cancellationToken);
+            if (phoneNumberExist)
+            {
+                throw new ResourceIsAlreadyExistException(
+                    $"Customer already exists with this phone number {request.Request.PhoneNumber}");
+            }
 
-        CustomerMappers.ToCustomer(customer, request.Request);
+            customer.PhoneNumber = request.Request.PhoneNumber;
+        }
+
+        if (request.Request.Address != null)
+        {
+            var geocoding = await geocodingService.GetCoordinatesAsync(request.Request.Address);
+            customer.Address = request.Request.Address;
+            customer.Latitude = geocoding.Lat;
+            customer.Longitude = geocoding.Lng;
+        }
 
         await dbContext.SaveChangesAsync(cancellationToken);
 
