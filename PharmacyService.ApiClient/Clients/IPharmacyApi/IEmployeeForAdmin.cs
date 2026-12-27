@@ -12,6 +12,14 @@ public interface IEmployeeForAdmin
         [Body] EmployeeRequest request,
         long pharmacyId);
 
+    [Patch("/api/EmployeeControllerForAdmin/UpdateSalary")]
+    Task<EmployeeResponse> UpdateSalary(long pharmacyId, long employeeId,
+        decimal newSalary);
+
+    [Patch("/api/EmployeeControllerForAdmin/UpdatePosition")]
+    Task<EmployeeResponse> UpdatePosition(long pharmacyId, long employeeId,
+        Position newPosition);
+
     [Get("/api/EmployeeControllerForAdmin/GetById")]
     Task<EmployeeResponse> GetById(
         long pharmacyId,

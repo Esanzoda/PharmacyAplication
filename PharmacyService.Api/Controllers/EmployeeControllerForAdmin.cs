@@ -19,6 +19,22 @@ public class EmployeeControllerForAdmin(IMediator mediator) : ControllerBase
         return Ok(response);
     }
 
+    [HttpPatch]
+    public async Task<ActionResult<EmployeeResponse>> UpdateSalary(long pharmacyId, long employeeId,
+        decimal newSalary)
+    {
+        var response = await mediator.Send(new UpdateEmployeeSalaryCommand(pharmacyId, employeeId, newSalary));
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<EmployeeResponse>> UpdatePosition(long pharmacyId, long employeeId,
+        Position newPosition)
+    {
+        var response = await mediator.Send(new UpdateEmployeePositionCommand(pharmacyId, employeeId, newPosition));
+        return Ok(response);
+    }
+
     [HttpGet]
     public async Task<ActionResult<ActionResult<EmployeeResponse>>> GetById(long pharmacyId, long id)
     {
