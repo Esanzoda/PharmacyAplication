@@ -22,9 +22,25 @@ public class SupplierController(ISupplier supplier) : ControllerBase
 
     [HttpPut]
     public async Task<ActionResult<SupplierResponse>> Update(long id,
-        UpdateSupplierRequest request)
+        [FromQuery] UpdateSupplierRequest request)
     {
         var response = await supplier.Update(id, request);
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<SupplierResponse>> UpdateEmail(long id,
+        [FromQuery] UpdateEmailRequest newEmail)
+    {
+        var response = await supplier.UpdateEmail(id, newEmail);
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<SupplierResponse>> UpdateVehicleType(long id,
+        [FromQuery] VehicleType newVehicleType)
+    {
+        var response = await supplier.UpdateVehicleType(id, newVehicleType);
         return Ok(response);
     }
 

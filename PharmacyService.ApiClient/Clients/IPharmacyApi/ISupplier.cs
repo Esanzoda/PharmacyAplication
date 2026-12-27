@@ -1,3 +1,4 @@
+using PharmacyService.Contract.Enums;
 using PharmacyService.Contract.Request;
 using PharmacyService.Contract.Response;
 using Refit;
@@ -12,7 +13,15 @@ public interface ISupplier
 
     [Put("/api/Supplier/Update")]
     Task<SupplierResponse> Update(long id,
-        UpdateSupplierRequest request);
+        [Query] UpdateSupplierRequest request);
+
+    [Patch("/api/Supplier/Update")]
+    Task<SupplierResponse> UpdateEmail(long id,
+        [Query] UpdateEmailRequest newEmail);
+
+    [Patch("/api/Supplier/Update")]
+    Task<SupplierResponse> UpdateVehicleType(long id,
+        [Query] VehicleType vehicleType);
 
     [Delete("/api/Supplier/Delete")]
     Task<string> Delete(long id);

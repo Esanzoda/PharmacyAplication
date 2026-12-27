@@ -4,6 +4,7 @@ using PharmacyService.Api.Application.CQRS.Supplier.Commands;
 using PharmacyService.Api.Application.CQRS.Supplier.Queries;
 using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.DTOs.Response;
+using PharmacyService.Api.Domain.Enums;
 
 namespace PharmacyService.Api.Controllers;
 
@@ -20,9 +21,25 @@ public class SupplierController(IMediator mediator) : ControllerBase
 
     [HttpPut]
     public async Task<ActionResult<SupplierResponse>> Update(long id,
-        UpdateSupplierRequest request)
+        [FromQuery] UpdateSupplierRequest request)
     {
         var response = await mediator.Send(new UpdateSupplierCommand(id, request));
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<SupplierResponse>> UpdateEmail(long id,
+        [FromQuery] UpdateEmailRequest newEmail)
+    {
+        var response = await mediator.Send(new UpdateEmailCommand(id, newEmail));
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<SupplierResponse>> UpdateVehicleType(long id,
+        [FromQuery] VehicleType vehicleType)
+    {
+        var response = await mediator.Send(new UpdateVehicleTypeCommand(id, vehicleType));
         return Ok(response);
     }
 

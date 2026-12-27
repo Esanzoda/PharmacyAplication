@@ -43,14 +43,4 @@ public static class SupplierMappers
             .Select(ToSupplierResponse)
             .ToList();
     }
-
-    public static void ToUpdateSupplier(UpdateSupplierRequest request,
-        Domain.Entities.Supplier supplier)
-    {
-        supplier.Name = request.Name;
-        supplier.VehicleNumber = request.VehicleNumber.ToUpper();
-        supplier.Email = request.Email.ToLower();
-        supplier.PhoneNumber = request.PhoneNumber;
-        supplier.VehicleType = request.VehicleType;
-    }
 }
