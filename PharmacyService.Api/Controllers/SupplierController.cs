@@ -26,6 +26,14 @@ public class SupplierController(IMediator mediator) : ControllerBase
         return Ok(response);
     }
 
+    [HttpPatch]
+    public async Task<ActionResult<SupplierResponse>> UpdateEmail(long id,
+        [FromQuery] UpdateEmailRequest newEmail)
+    {
+        var response = await mediator.Send(new UpdateEmailCommand(id, newEmail));
+        return Ok(response);
+    }
+
     [HttpDelete]
     public async Task<ActionResult<string>> Delete(long id)
     {

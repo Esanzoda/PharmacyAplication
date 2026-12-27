@@ -28,6 +28,14 @@ public class SupplierController(ISupplier supplier) : ControllerBase
         return Ok(response);
     }
 
+    [HttpPatch]
+    public async Task<ActionResult<SupplierResponse>> UpdateEmail(long id,
+        [FromQuery] UpdateEmailRequest newEmail)
+    {
+        var response = await supplier.UpdateEmail(id, newEmail);
+        return Ok(response);
+    }
+
     [HttpDelete]
     public async Task<ActionResult<string>> Delete(long id)
     {
