@@ -20,7 +20,7 @@ public class SupplierController(IMediator mediator) : ControllerBase
 
     [HttpPut]
     public async Task<ActionResult<SupplierResponse>> Update(long id,
-        UpdateSupplierRequest request)
+        [FromQuery] UpdateSupplierRequest request)
     {
         var response = await mediator.Send(new UpdateSupplierCommand(id, request));
         return Ok(response);

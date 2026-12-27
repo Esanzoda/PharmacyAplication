@@ -22,7 +22,7 @@ public class SupplierController(ISupplier supplier) : ControllerBase
 
     [HttpPut]
     public async Task<ActionResult<SupplierResponse>> Update(long id,
-        UpdateSupplierRequest request)
+        [FromQuery] UpdateSupplierRequest request)
     {
         var response = await supplier.Update(id, request);
         return Ok(response);

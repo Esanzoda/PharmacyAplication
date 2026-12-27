@@ -12,7 +12,7 @@ public interface ISupplier
 
     [Put("/api/Supplier/Update")]
     Task<SupplierResponse> Update(long id,
-        UpdateSupplierRequest request);
+       [Query] UpdateSupplierRequest request);
 
     [Delete("/api/Supplier/Delete")]
     Task<string> Delete(long id);
