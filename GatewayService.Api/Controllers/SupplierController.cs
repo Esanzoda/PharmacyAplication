@@ -36,6 +36,14 @@ public class SupplierController(ISupplier supplier) : ControllerBase
         return Ok(response);
     }
 
+    [HttpPatch]
+    public async Task<ActionResult<SupplierResponse>> UpdateVehicleType(long id,
+        [FromQuery] VehicleType newVehicleType)
+    {
+        var response = await supplier.UpdateVehicleType(id, newVehicleType);
+        return Ok(response);
+    }
+
     [HttpDelete]
     public async Task<ActionResult<string>> Delete(long id)
     {
