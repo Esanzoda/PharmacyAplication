@@ -23,6 +23,10 @@ public interface ISupplier
     Task<SupplierResponse> UpdateVehicleType(long id,
         [Query] VehicleType vehicleType);
 
+    [Patch("/api/Supplier/Update")]
+    Task<string> UpdatePassword(long id,
+        [Query] UpdatePasswordRequest updatePasswordRequest);
+
     [Delete("/api/Supplier/Delete")]
     Task<string> Delete(long id);
 
