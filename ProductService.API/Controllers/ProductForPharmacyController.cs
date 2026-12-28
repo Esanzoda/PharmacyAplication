@@ -22,8 +22,7 @@ public class ProductForPharmacyController(IMediator mediator) : ControllerBase
 
     [HttpPut]
     public async Task<ActionResult<ProductForPharmacyResponse>> Update(long pharmacyId,
-        long id,
-        [FromBody] UpdateProductRequest request
+        long id, [FromQuery] UpdateProductRequest request
     )
     {
         var responce = await mediator.Send(new UpdateProductCommand(

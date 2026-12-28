@@ -26,8 +26,7 @@ public class ProductForAdminController(IProductForPharmacy productForAdminEndpoi
 
     [HttpPut]
     public async Task<ActionResult<ProductForPharmacyResponse>> Update(
-        long id,
-        [FromBody] UpdateProductRequest request)
+        long id, [FromQuery] UpdateProductRequest request)
     {
         var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response = await productForAdminEndpoint.Update(pharmacyId, id, request);

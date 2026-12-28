@@ -4,6 +4,7 @@ using ProductService.Api.Application.CQRS.Product.Mappers;
 using ProductService.Api.Application.DTOs.Request;
 using ProductService.Api.Application.DTOs.Response;
 using ProductService.Api.Application.Exception;
+using ProductService.Api.Domain.Enums;
 
 namespace ProductService.Api.Application.CQRS.Product.Commands;
 
@@ -28,19 +29,49 @@ public class UpdateProductCommandHandler(IProductDbContext dbContext) :
             throw new ResourceNotFoundException($"Product with this id {request.Id} not found");
         }
 
-        var productExist = await dbContext.Products
-            .AnyAsync(x => x.PharmacyId == request.PharmacyId &&
-                           x.Id != request.Id &&
-                           x.Name == request.Request.Name &&
-                           x.ProductType == request.Request.ProductType,
-                cancellationToken);
-        if (productExist)
+        if (request.Request.Name != null)
         {
-            throw new ResourceIsAlreadyExistException(
-                $"Product already exists with  information");
+            product.Name = request.Request.Name;
         }
 
-        ProductMappers.ToProduct(product, request.Request);
+        if (request.Request.Barcode != null)
+        {
+            product.Barcode = request.Request.Barcode;
+        }
+
+        if (request.Request.Description != null)
+        {
+            product.Description = request.Request.Description;
+        }
+
+        if (request.Request.Country != null)
+        {
+            product.Country = (CountryEnum)request.Request.Country;
+        }
+
+        if (request.Request.ProductType != null)
+        {
+            product.ProductType = (ProductType)request.Request.ProductType;
+        }
+
+        if (request.Request.SalePrice != null)
+        {
+            product.SalePrice = (decimal)request.Request.SalePrice;
+        }
+
+        if (request.Request.CategoryId != null)
+        {
+            var category = await dbContext.Categories
+                .FirstOrDefaultAsync(x => x.Id == request.Request.CategoryId,
+                    cancellationToken);
+
+            if (category is null)
+            {
+                throw new ResourceNotFoundException("Category not found");
+            }
+
+            product.CategoryEntity = category;
+        }
 
         await dbContext.SaveChangesAsync(cancellationToken);
 
