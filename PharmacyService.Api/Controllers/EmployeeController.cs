@@ -50,12 +50,10 @@ public class EmployeeController(IMediator mediator) : ControllerBase
 
     [HttpPatch]
     public async Task<ActionResult<string>> UpdatePassword(long employeeId,
-        long pharmacyId,
-        string oldPassword,
-        string newPassword)
+        long pharmacyId, UpdatePasswordRequest updatePasswordRequest)
     {
         var response =
-            await mediator.Send(new UpdateEmployeePasswordCommand(employeeId, pharmacyId, oldPassword, newPassword));
+            await mediator.Send(new UpdateEmployeePasswordCommand(employeeId, pharmacyId, updatePasswordRequest));
         return Ok(response);
     }
 

@@ -1,5 +1,6 @@
 using MediatR;
 using Microsoft.Extensions.Caching.Distributed;
+using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.Exception;
 using PharmacyService.Api.Services.Password;
 
@@ -7,8 +8,7 @@ namespace PharmacyService.Api.Application.CQRS.Deliver.Commands;
 
 public record UpdateDeliverPasswordCommand(
     long Id,
-    string Password,
-    string NewPassword) : IRequest<string>;
+    UpdatePasswordRequest UpdatePasswordRequest) : IRequest<string>;
 
 public class UpdateDeliverPasswordCommandHandler(
     IDistributedCache cache,
@@ -28,21 +28,22 @@ public class UpdateDeliverPasswordCommandHandler(
             throw new ResourceNotFoundException("Deliver not found");
         }
 
-        var passwordCheck = await passwordService.PasswordVerify(request.Password, deliver.PasswordHash);
+        var passwordCheck =
+            await passwordService.PasswordVerify(request.UpdatePasswordRequest.OldPassword, deliver.PasswordHash);
         if (!passwordCheck)
         {
             throw new BusinessException("Invalid password");
         }
 
-        deliver.PasswordHash = await passwordService.PasswordHash(request.NewPassword);
+        deliver.PasswordHash = await passwordService.PasswordHash(request.UpdatePasswordRequest.NewPassword);
 
         await dbContext.SaveChangesAsync(cancellationToken);
 
         var key = $"DeliverById-{request.Id}";
         await cache.RemoveAsync(key, cancellationToken);
 
-        var response = $"Your password update successfully {request.NewPassword}";
-        
+        var response = $"Your password update successfully {request.UpdatePasswordRequest.NewPassword}";
+
         return response;
     }
 }

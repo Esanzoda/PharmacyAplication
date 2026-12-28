@@ -43,12 +43,11 @@ public class CustomerController(
         return Ok(response);
     }
 
-
     [HttpPatch]
-    public async Task<ActionResult<CustomerResponse>> UpdatePassword(string oldPassword, string newPassword)
+    public async Task<ActionResult<string>> UpdatePassword(UpdatePasswordRequest updatePasswordRequest)
     {
         var customerId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-        var response = await customerEndpoint.UpdatePassword(customerId, oldPassword, newPassword);
+        var response = await customerEndpoint.UpdatePassword(customerId, updatePasswordRequest);
         return Ok(response);
     }
 

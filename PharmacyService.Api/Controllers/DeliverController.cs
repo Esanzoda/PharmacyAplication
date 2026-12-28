@@ -38,9 +38,11 @@ public class DeliverController(
     }
 
     [HttpPatch]
-    public async Task<ActionResult<string>> UpdatePassword(long deliverId, string oldPassword, string newPassword)
+    public async Task<ActionResult<string>> UpdatePassword(long deliverId,
+        UpdatePasswordRequest updatePasswordRequest)
     {
-        var response = await mediator.Send(new UpdateDeliverPasswordCommand(deliverId, oldPassword, newPassword));
+        var response =
+            await mediator.Send(new UpdateDeliverPasswordCommand(deliverId, updatePasswordRequest));
         return response;
     }
 

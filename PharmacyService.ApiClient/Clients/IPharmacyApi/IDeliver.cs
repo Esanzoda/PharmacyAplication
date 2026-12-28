@@ -24,8 +24,7 @@ public interface IDeliver
     [Patch("/api/Deliver/UpdatePassword")]
     Task<string> UpdatePassword(
         long deliverId,
-        string oldPassword,
-        string newPassword);
+        UpdatePasswordRequest updatePasswordRequest);
 
     [Put("/api/Deliver/UpdateOrderStatus")]
     Task<OrderStatus> UpdateOrderStatus(
