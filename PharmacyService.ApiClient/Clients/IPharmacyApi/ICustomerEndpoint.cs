@@ -23,10 +23,9 @@ public interface ICustomerEndpoint
         [Query] UpdateEmailRequest newEmail);
 
     [Patch("/api/Customer/UpdatePassword")]
-    Task<CustomerResponse> UpdatePassword(
+    Task<string> UpdatePassword(
         long customerId,
-        string oldPassword,
-        string newPassword);
+        UpdatePasswordRequest updatePasswordRequest);
 
     [Post("/api/Customer/AddToCart")]
     Task<CartResponse> AddToCart(

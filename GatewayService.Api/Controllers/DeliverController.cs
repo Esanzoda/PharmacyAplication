@@ -40,10 +40,10 @@ public class DeliverController(
     }
 
     [HttpPatch]
-    public async Task<ActionResult<string>> UpdatePassword(string oldPassword, string newPassword)
+    public async Task<ActionResult<string>> UpdatePassword(UpdatePasswordRequest updatePasswordRequest)
     {
         var deliverId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-        var response = await deliver.UpdatePassword(deliverId, oldPassword, newPassword);
+        var response = await deliver.UpdatePassword(deliverId, updatePasswordRequest);
         return response;
     }
 

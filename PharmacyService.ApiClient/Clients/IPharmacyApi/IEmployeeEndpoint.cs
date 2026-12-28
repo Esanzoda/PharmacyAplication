@@ -19,7 +19,7 @@ public interface IEmployeeEndpoint
         long employeeId,
         [Query] UpdateEmployeeRequest request,
         long pharmacyId);
-    
+
     [Patch("/api/Employee/UpdateEmail")]
     Task<EmployeeResponse> UpdateEmail(
         long employeeId,
@@ -35,8 +35,7 @@ public interface IEmployeeEndpoint
     Task<string> UpdatePassword(
         long employeeId,
         long pharmacyId,
-        string oldPassword,
-        string newPassword);
+        UpdatePasswordRequest updatePasswordRequest);
 
     [Get("/api/Employee/GetOrders")]
     Task<List<OrderResponseForPharmacy>> GetOrders(

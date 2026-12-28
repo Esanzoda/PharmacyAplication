@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Distributed;
+using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.Exception;
 using PharmacyService.Api.Services.Password;
 
@@ -9,8 +10,7 @@ namespace PharmacyService.Api.Application.CQRS.Employee.Commands;
 public record UpdateEmployeePasswordCommand(
     long Id,
     long PharmacyId,
-    string Password,
-    string NewPassword) : IRequest<string>;
+    UpdatePasswordRequest UpdatePasswordRequest) : IRequest<string>;
 
 public class UpdateEmployeePasswordCommandHandler(
     IDistributedCache cache,
@@ -29,21 +29,22 @@ public class UpdateEmployeePasswordCommandHandler(
             throw new ResourceNotFoundException("Employee not found");
         }
 
-        var passwordCheck = await passwordService.PasswordVerify(request.Password, employee.PasswordHash);
-        
+        var passwordCheck =
+            await passwordService.PasswordVerify(request.UpdatePasswordRequest.OldPassword, employee.PasswordHash);
+
         if (!passwordCheck)
         {
             throw new BusinessException("Invalid password");
         }
 
-        employee.PasswordHash = await passwordService.PasswordHash(request.NewPassword);
+        employee.PasswordHash = await passwordService.PasswordHash(request.UpdatePasswordRequest.NewPassword);
         await dbContext.SaveChangesAsync(cancellationToken);
 
         var key = $"Employee-{request.PharmacyId}-{employee.Id}";
         await cache.RemoveAsync(key, cancellationToken);
 
-        var response = $"Your password update successfully{request.NewPassword}";
-        
+        var response = $"Your password update successfully{request.UpdatePasswordRequest.NewPassword}";
+
         return response;
     }
 }

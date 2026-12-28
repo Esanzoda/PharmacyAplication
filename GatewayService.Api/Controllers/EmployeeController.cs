@@ -54,13 +54,12 @@ public class EmployeeController(IEmployeeEndpoint employeeEndpoint) : Controller
     }
 
     [HttpPatch]
-    public async Task<ActionResult<string>> UpdatePassword(string oldPassword,
-        string newPassword)
+    public async Task<ActionResult<string>> UpdatePassword(UpdatePasswordRequest updatePasswordRequest)
     {
         var employeeId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
         var response =
-            await employeeEndpoint.UpdatePassword(employeeId, pharmacyId, oldPassword, newPassword);
+            await employeeEndpoint.UpdatePassword(employeeId, pharmacyId, updatePasswordRequest);
         return Ok(response);
     }
 

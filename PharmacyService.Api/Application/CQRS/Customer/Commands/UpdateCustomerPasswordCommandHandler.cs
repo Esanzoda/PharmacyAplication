@@ -1,7 +1,6 @@
 using MediatR;
 using Microsoft.Extensions.Caching.Distributed;
-using PharmacyService.Api.Application.CQRS.Customer.Mapper;
-using PharmacyService.Api.Application.DTOs.Response;
+using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.Exception;
 using PharmacyService.Api.Services.Password;
 
@@ -9,15 +8,14 @@ namespace PharmacyService.Api.Application.CQRS.Customer.Commands;
 
 public record UpdateCustomerPasswordCommand(
     long Id,
-    string Password,
-    string NewPassword) : IRequest<CustomerResponse>;
+    UpdatePasswordRequest UpdatePasswordRequest) : IRequest<string>;
 
 public class UpdateCustomerPasswordHandler(
     IDistributedCache cache,
     IApplicationDbContext dbContext,
-    IPasswordService passwordService) : IRequestHandler<UpdateCustomerPasswordCommand, CustomerResponse>
+    IPasswordService passwordService) : IRequestHandler<UpdateCustomerPasswordCommand, string>
 {
-    public async Task<CustomerResponse> Handle(
+    public async Task<string> Handle(
         UpdateCustomerPasswordCommand request,
         CancellationToken cancellationToken)
     {
@@ -30,19 +28,22 @@ public class UpdateCustomerPasswordHandler(
             throw new ResourceNotFoundException("Customer not found");
         }
 
-        var passwordCheck = await passwordService.PasswordVerify(request.Password, customer.PasswordHash);
+        var passwordCheck =
+            await passwordService.PasswordVerify(request.UpdatePasswordRequest.OldPassword, customer.PasswordHash);
 
         if (!passwordCheck)
         {
             throw new BusinessException("Invalid password");
         }
 
-        customer.PasswordHash = await passwordService.PasswordHash(request.NewPassword);
+        customer.PasswordHash = await passwordService.PasswordHash(request.UpdatePasswordRequest.NewPassword);
         await dbContext.SaveChangesAsync(cancellationToken);
 
         var key = $"CustomerById-{customer.Id}";
         await cache.RemoveAsync(key, cancellationToken);
 
-        return CustomerMappers.ToCustomerResponse(customer);
+        var response = $"Your password update successfully {request.UpdatePasswordRequest.NewPassword}";
+
+        return response;
     }
 }
