@@ -22,6 +22,22 @@ public class EmployeeForAdminController(IEmployeeForAdmin employeeForAdmin) : Co
         return Ok(response);
     }
 
+    [HttpPatch]
+    public async Task<ActionResult<EmployeeResponse>> UpdateSalary(long employeeId, decimal newSalary)
+    {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
+        var response = await employeeForAdmin.UpdateSalary(pharmacyId, employeeId, newSalary);
+        return Ok(response);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<EmployeeResponse>> UpdatePosition(long employeeId, Position newPosition)
+    {
+        var pharmacyId = long.Parse(User.FindFirstValue("PharmacyId")!);
+        var response = await employeeForAdmin.UpdatePosition(pharmacyId, employeeId, newPosition);
+        return Ok(response);
+    }
+
     [HttpGet]
     public async Task<ActionResult<ActionResult<EmployeeResponse>>> GetById(long id)
     {
