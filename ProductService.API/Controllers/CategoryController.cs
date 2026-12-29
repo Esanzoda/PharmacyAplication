@@ -21,7 +21,8 @@ public class CategoryController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut]
-    public async Task<ActionResult<CategoryResponse>> Update(long id, [FromBody] UpdateCategoryRequest request)
+    public async Task<ActionResult<CategoryResponse>> Update(long id,
+        [FromQuery] UpdateCategoryRequest request)
     {
         var response = await mediator.Send(new UpdateCategoryCommand(id, request));
         return Ok(response);

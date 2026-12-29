@@ -5,7 +5,6 @@ using ProductService.Api.Application.CQRS.Category.Mapper;
 using ProductService.Api.Application.DTOs.Request;
 using ProductService.Api.Application.DTOs.Response;
 using ProductService.Api.Application.Exception;
-using StackExchange.Redis;
 
 namespace ProductService.Api.Application.CQRS.Category.Commands;
 
@@ -31,30 +30,33 @@ public class UpdateCategoryCommandHandler(
             throw new ResourceNotFoundException("Category not found");
         }
 
-        var existCategory = await dbContext.Categories
-            .AnyAsync(x => x.Id != request.Id &&
-                           x.Name == request.Request.Name,
-                cancellationToken);
-
-        if (existCategory)
+        if (request.Request.Name != null)
         {
-            throw new ResourceIsAlreadyExistException("Category  with this name already exist");
+            var existName = await dbContext.Categories
+                .AnyAsync(x => x.Id != request.Id &&
+                               x.Name == request.Request.Name,
+                    cancellationToken);
+
+            if (existName)
+            {
+                throw new ResourceIsAlreadyExistException("Category  with this name already exist");
+            }
+
+            category.Name = request.Request.Name;
+            logger.LogInformation("Category name has changed");
         }
 
-        CategoryMappers.ToCategory(category, request.Request);
+        if (request.Request.Description != null)
+        {
+            category.Description = request.Request.Description;
+            logger.LogInformation("Category description has changed");
+        }
+
         await dbContext.SaveChangesAsync(cancellationToken);
 
         var key = $"CategoryById-{request.Id}";
-        try
-        {
-            await cache.RemoveAsync(key, cancellationToken);
-        }
-        catch (RedisConnectionException)
-        {
-            logger.LogWarning("Redis is not connected");
-            logger.LogInformation("Cannot remove data in Redis");
-        }
-        
+        await cache.RemoveAsync(key, cancellationToken);
+
         return CategoryMappers.ToCategoryResponse(category);
     }
 }

@@ -22,9 +22,8 @@ public class CategoryController(ICategory categoryEndpoint) : ControllerBase
     }
 
     [HttpPut]
-    public async Task<ActionResult<CategoryResponse>> Update(
-        long id,
-        [FromBody] UpdateCategoryRequest request)
+    public async Task<ActionResult<CategoryResponse>> Update(long id,
+        [FromQuery] UpdateCategoryRequest request)
     {
         var response = await categoryEndpoint.Update(id, request);
         return Ok(response);

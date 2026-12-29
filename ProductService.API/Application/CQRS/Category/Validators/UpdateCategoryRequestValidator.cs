@@ -7,6 +7,11 @@ public class UpdateCategoryRequestValidator : AbstractValidator<UpdateCategoryRe
 {
     public UpdateCategoryRequestValidator()
     {
+        RuleFor(request => request)
+            .Must(request => request.Name != null ||
+                             request.Description != null)
+            .WithMessage("At least one field must be provided");
+
         RuleFor(request => request.Name)
             .NotEmpty()
             .WithMessage("Name is required");
