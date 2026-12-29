@@ -13,8 +13,7 @@ public interface IProductForPharmacy
 
     [Put("/api/ProductForPharmacy/Update")]
     Task<ProductForPharmacyResponse> Update(long pharmacyId,
-        long id,
-        [Body] UpdateProductRequest request
+        long id, [Query] UpdateProductRequest request
     );
 
     [Delete("/api/ProductForPharmacy/DeleteById")]

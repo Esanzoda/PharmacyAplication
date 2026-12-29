@@ -21,15 +21,6 @@ public static class ProductMappers
         };
     }
 
-    public static void ToProduct(ProductEntity product, UpdateProductRequest request)
-    {
-        product.Name = request.Name;
-        product.ProductType = request.ProductType;
-        product.CategoryEntityId = request.CategoryId;
-        product.Description = request.Description;
-        product.Country = request.Country;
-    }
-
     private static ProductBatchResponse ToProductBatchForPharmacyResponse(ProductBatch productBatch)
     {
         return new ProductBatchResponse
