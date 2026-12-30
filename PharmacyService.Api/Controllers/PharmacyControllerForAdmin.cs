@@ -26,6 +26,13 @@ public class PharmacyControllerForAdmin(IMediator mediator) : ControllerBase
         return Ok(response);
     }
 
+    [HttpGet]
+    public async Task<ActionResult<PharmacyResponse>> GetById(long id)
+    {
+        var response = await mediator.Send(new GetPharmacyByIdQuery(id));
+        return Ok(response);
+    }
+
     [HttpDelete]
     public async Task<ActionResult<string>> Delete(long pharmacyId)
     {
