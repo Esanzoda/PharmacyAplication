@@ -10,7 +10,7 @@ namespace GatewayService.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]/[action]")]
-[Authorize(Roles = nameof(Position.AdminPharmacy) + nameof(Role.BossPharmacy))]
+[Authorize(Roles = $"{nameof(Position.AdminPharmacy)},{nameof(Role.BossPharmacy)}")]
 public class PharmacyController(IPharmacyEndpoint pharmacyEndpoint) : ControllerBase
 {
     [HttpPatch]

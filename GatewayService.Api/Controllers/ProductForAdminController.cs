@@ -11,8 +11,7 @@ namespace GatewayService.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]/[action]")]
-[Authorize(Roles = nameof(Position.AdminPharmacy) + nameof(Position.ManagerPharmacy) +
-                   nameof(Role.BossPharmacy))]
+[Authorize(Roles = $"{nameof(Position.AdminPharmacy)},{nameof(Position.ManagerPharmacy)},{nameof(Role.BossPharmacy)}")]
 public class ProductForAdminController(IProductForPharmacy productForAdminEndpoint) : ControllerBase
 {
     [HttpPost]
