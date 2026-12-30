@@ -13,11 +13,13 @@ public class UpdateCategoryRequestValidator : AbstractValidator<UpdateCategoryRe
             .WithMessage("At least one field must be provided");
 
         RuleFor(request => request.Name)
-            .NotEmpty()
-            .WithMessage("Name is required");
+            .MinimumLength(3)
+            .WithMessage("Min length 3")
+            .MaximumLength(30)
+            .WithMessage("Min length 30");
 
         RuleFor(request => request.Description)
-            .NotEmpty()
-            .WithMessage("Description is required");
+            .MinimumLength(20)
+            .WithMessage("Min length 20");
     }
 }
