@@ -18,14 +18,6 @@ public static class CategoryMappers
         };
     }
 
-    public static void ToCategory(CategoryEntity category,
-        UpdateCategoryRequest request)
-    {
-        category.Name = request.Name;
-        category.Description = request.Description;
-        category.CategoryStatus = request.CategoryStatus;
-    }
-
     public static CategoryResponse ToCategoryResponse(
         CategoryEntity category)
     {
