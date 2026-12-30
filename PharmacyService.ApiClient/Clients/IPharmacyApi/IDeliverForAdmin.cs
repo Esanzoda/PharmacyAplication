@@ -10,11 +10,6 @@ public interface IDeliverForAdmin
     Task<DeliverResponse> Add(
         [Body] DeliverRequest request);
 
-    [Put("/api/DeliverForAdmin/Update")]
-    Task<DeliverResponse> Update(
-        long id,
-        [Body] UpdateDeliverRequest request);
-
     [Get("/api/DeliverForAdmin/GetById")]
     Task<DeliverResponse> GetById(
         long id);

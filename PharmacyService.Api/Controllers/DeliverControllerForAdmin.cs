@@ -18,13 +18,6 @@ public class DeliverControllerForAdmin(IMediator mediator) : ControllerBase
         return Ok(response);
     }
 
-    [HttpPut]
-    public async Task<ActionResult<DeliverResponse>> Update(long id, [FromBody] UpdateDeliverRequest request)
-    {
-        var response = await mediator.Send(new UpdateDeliverCommand(id, request));
-        return Ok(response);
-    }
-
     [HttpGet]
     public async Task<ActionResult<DeliverResponse>> GetById(long id)
     {

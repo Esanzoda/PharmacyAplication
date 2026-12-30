@@ -20,13 +20,6 @@ public class DeliverForAdminController(IDeliverForAdmin deliverForAdmin) : Contr
         return Ok(response);
     }
 
-    [HttpPut]
-    public async Task<ActionResult<DeliverResponse>> Update(long id, [FromBody] UpdateDeliverRequest request)
-    {
-        var response = await deliverForAdmin.Update(id, request);
-        return Ok(response);
-    }
-
     [HttpGet]
     public async Task<ActionResult<DeliverResponse>> GetById(long id)
     {
