@@ -22,4 +22,12 @@ public class PharmacyController(IPharmacyEndpoint pharmacyEndpoint) : Controller
         var response = await pharmacyEndpoint.Update(id, updatePharmacyRequest);
         return Ok(response);
     }
+
+    [HttpGet]
+    public async Task<ActionResult<PharmacyResponse>> GetInformation()
+    {
+        var id = long.Parse(User.FindFirstValue("PharmacyId")!);
+        var response = await pharmacyEndpoint.GetInformation(id);
+        return Ok(response);
+    }
 }

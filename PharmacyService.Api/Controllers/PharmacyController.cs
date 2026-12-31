@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using PharmacyService.Api.Application.CQRS.Pharmacy.Commands;
+using PharmacyService.Api.Application.CQRS.Pharmacy.Queries;
 using PharmacyService.Api.Application.DTOs.Request;
 using PharmacyService.Api.Application.DTOs.Response;
 
@@ -15,6 +16,13 @@ public class PharmacyController(IMediator mediator) : ControllerBase
         [FromQuery] UpdatePharmacyRequest updatePharmacyRequest)
     {
         var response = await mediator.Send(new UpdatePharmacyCommand(id, updatePharmacyRequest));
+        return Ok(response);
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<PharmacyResponse>> GetInformation(long id)
+    {
+        var response = await mediator.Send(new GetPharmacyByIdQuery(id));
         return Ok(response);
     }
 }
