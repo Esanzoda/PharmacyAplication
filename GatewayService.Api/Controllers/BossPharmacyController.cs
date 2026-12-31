@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmacyService.ApiClient.Clients.IPharmacyApi;
@@ -21,22 +22,23 @@ public class BossPharmacyController(IBossPharmacy bossPharmacy) : ControllerBase
 
     [Authorize(Roles = nameof(Role.BossPharmacy))]
     [HttpPatch]
-    public async Task<ActionResult<BossPharmacyResponse>> Update(long id,
+    public async Task<ActionResult<BossPharmacyResponse>> Update(
         [FromQuery] UpdateBossPharmacyRequest bossPharmacyRequest)
     {
+        var id = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var response = await bossPharmacy.Update(id, bossPharmacyRequest);
         return Ok(response);
     }
 
     [Authorize(Roles = nameof(Role.BossPharmacy))]
     [HttpPatch]
-    public async Task<ActionResult<string>> UpdatePassword(long id,
+    public async Task<ActionResult<string>> UpdatePassword(
         [FromQuery] UpdatePasswordRequest updatePasswordRequest)
     {
+        var id = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var response = await bossPharmacy.UpdatePassword(id, updatePasswordRequest);
         return Ok(response);
     }
-
 
     [Authorize(Roles = nameof(Role.Admin))]
     [HttpDelete]
@@ -50,6 +52,15 @@ public class BossPharmacyController(IBossPharmacy bossPharmacy) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<BossPharmacyResponse>> GetById(long id)
     {
+        var response = await bossPharmacy.GetById(id);
+        return Ok(response);
+    }
+
+    [Authorize(Roles = nameof(Role.BossPharmacy))]
+    [HttpGet]
+    public async Task<ActionResult<BossPharmacyResponse>> GetInformation()
+    {
+        var id = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var response = await bossPharmacy.GetById(id);
         return Ok(response);
     }
