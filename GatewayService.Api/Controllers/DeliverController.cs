@@ -68,9 +68,9 @@ public class DeliverController(
 
     [HttpGet]
     public async Task<ActionResult<List<OrderResponseForDeliver>>> GetAcceptedOrders(
-        long deliverId,
         [FromQuery] PaginationRequest paginationRequest)
     {
+        var deliverId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var response =
             await deliver.GetAcceptedOrders(deliverId, paginationRequest);
         return Ok(response);
